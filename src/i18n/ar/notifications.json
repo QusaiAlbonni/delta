@@ -1,0 +1,24 @@
+{
+  "sellerApprovedTitle": "تم قبولك كبائع لدى منصة ارابسك!",
+  "sellerApprovedBody": "{name}!\nلقد تم قبولك في منصة ارابسك يمكنك الان عرض منتجاتك و قبول الطلبات",
+  
+  "orderCancelledByCustomerTitle": "تم إلغاء الطلب رقم #{orderId} بواسطة {cancellerName}",
+  "orderCancelledByCustomerBody": "نأسف لإبلاغك أن طلبك رقم #{orderId} قد تم إلغاؤه بواسطة {cancellerName}. إذا كان لديك أي استفسارات، يرجى التواصل مع الدعم.",
+  "orderCancelledBySellerTitle": "تم إلغاء طلبك رقم #{orderId}",
+  "orderCancelledBySellerBody": "تم إلغاء الطلب رقم #{orderId} بواسطة {cancellerName}. نعتذر عن الإزعاج.",
+
+  "orderPlacedTitle": "تم استلام طلب جديد: #{orderId}",
+  "orderPlacedBody": "لديك طلب جديد (الرقم: #{orderId}). يرجى معالجته في أقرب وقت ممكن.",
+
+  "batchCompletedTitle": "اكتملت دفعة طلباتك",
+  "batchCompletedBody": "تمت معالجة جميع العناصر في دفعة طلبك بنجاح.",
+
+  "orderShippedTitle": "تم شحن طلبك رقم #{orderId}",
+  "orderShippedBody": "خبر سار! طلبك رقم #{orderId} في طريقه إليك.",
+
+  "orderDeliveredTitle": "تم تسليم طلبك رقم #{orderId}",
+  "orderDeliveredBody": "وصل طلبك رقم #{orderId}. استمتع!",
+
+  "orderProcessingStartedTitle": "بدأت معالجة الطلب رقم #{orderId}",
+  "orderProcessingStartedBody": "بدأنا معالجة طلبك رقم #{orderId}. سنقوم بإعلامك عند شحنه."
+}
