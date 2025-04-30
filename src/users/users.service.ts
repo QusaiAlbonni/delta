@@ -21,7 +21,6 @@ import { PhoneService } from '../phone/phone.service';
 import { hydrateRelation } from '../database/utils';
 import { WINSTON_MODULE_PROVIDER } from 'nest-winston';
 import { Logger } from 'winston';
-import { ContentModerationService } from '@/content-moderation/content-moderation.service';
 import { EventEmitter2 } from '@nestjs/event-emitter';
 import { UserEvent } from './events/user-events';
 
@@ -33,7 +32,6 @@ export class UsersService {
     @Inject(forwardRef(() => AuthService))
     private authService: AuthService,
     private phoneService: PhoneService,
-    private readonly contentModerationService: ContentModerationService,
     private readonly eventEmitter: EventEmitter2,
     @Inject(WINSTON_MODULE_PROVIDER) private readonly logger: Logger,
   ) {}
@@ -137,18 +135,7 @@ export class UsersService {
   }
 
   async applyModerationRules(profilePicture?: StoredFile | null, _user?: User) {
-    if (profilePicture) {
-      const isInappropriate =
-        await this.contentModerationService.detectInappropriateContent(
-          profilePicture,
-        );
-
-      if (isInappropriate) {
-        throw new BadRequestException(
-          'الصورة الشخصية التي قمت بتحميلها لا تتوافق مع إرشادات منصتنا. يرجى اختيار صورة أخرى.',
-        );
-      }
-    }
+    return
   }
 
   private async checkPhoneNumberIsUnique(phone: string) {

@@ -7,7 +7,6 @@ import { AuthModule } from '../auth/auth.module';
 import { StorageModule } from '../storage/storage.module';
 import { LegalDocsModule } from './legal-docs/legal-docs.module';
 import { PhoneModule } from '../phone/phone.module';
-import { ContentModerationModule } from '@/content-moderation/content-moderation.module';
 import { NotificationsModule } from '@/notifications/notifications.module';
 
 @Module({
@@ -17,7 +16,6 @@ import { NotificationsModule } from '@/notifications/notifications.module';
     StorageModule,
     LegalDocsModule,
     PhoneModule,
-    ContentModerationModule,
     NotificationsModule
   ],
   exports: [UsersService],
