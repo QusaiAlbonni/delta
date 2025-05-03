@@ -114,8 +114,7 @@ export class UsersService {
 
     const userEntity = this.userRepository.create({
       phone: userData.phone,
-      firstName: userData.firstName,
-      lastName: userData.lastName,
+      name: userData.name,
       password: hash,
       role,
       isVerified: isSeller ? false : true,
@@ -135,7 +134,7 @@ export class UsersService {
   }
 
   async applyModerationRules(profilePicture?: StoredFile | null, _user?: User) {
-    return
+    return;
   }
 
   private async checkPhoneNumberIsUnique(phone: string) {
@@ -145,7 +144,9 @@ export class UsersService {
         message: 'Attempted registration with an existing phone number',
         userId: existingUser.id,
       });
-      throw new BadRequestException(['لم نسطتع تسجيل حسابك بهذا الرقم اذا كنت بالفعل تملك حسابا بهذا الرقم حاول نسجيل الدخول باستخدامه']);
+      throw new BadRequestException([
+        'لم نسطتع تسجيل حسابك بهذا الرقم اذا كنت بالفعل تملك حسابا بهذا الرقم حاول نسجيل الدخول باستخدامه',
+      ]);
     }
   }
 
@@ -197,7 +198,7 @@ export class UsersService {
       await this.notifyUser(user, message);
     }
 
-    this.eventEmitter.emit(UserEvent.SELLER_APPROVED, result)
+    this.eventEmitter.emit(UserEvent.SELLER_APPROVED, result);
 
     return result;
   }
@@ -265,7 +266,6 @@ export class UsersService {
     try {
       await this.phoneService.sendSmsToUser(user, message);
     } catch (e) {
-       
       this.logger.warn({
         message: 'failed to send message to user',
         error: e.toString(),
@@ -293,7 +293,7 @@ export class UsersService {
   }
 
   buildQB(query: QueryUserDto) {
-    const { role, isVerified, isActive, search, orderBy, ordering } = query;
+    const { role, isVerified, search, orderBy, ordering } = query;
 
     const qb = this.userRepository.createQueryBuilder('user');
 
@@ -303,12 +303,9 @@ export class UsersService {
     if (isVerified !== undefined) {
       qb.andWhere('user.isVerified = :isVerified', { isVerified });
     }
-    if (isActive !== undefined) {
-      qb.andWhere('user.isActive = :isActive', { isActive });
-    }
     if (search) {
       qb.andWhere(
-        '(user.firstName ILIKE :search OR user.lastName ILIKE :search)',
+        '(user.name ILIKE :search)',
         {
           search: `%${search}%`,
         },

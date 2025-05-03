@@ -1,0 +1,45 @@
+import { UUID } from 'crypto';
+import {
+  Column,
+  CreateDateColumn,
+  Entity,
+  JoinColumn,
+  ManyToOne,
+  PrimaryGeneratedColumn,
+} from 'typeorm';
+import { Course } from './course.entity';
+import { User } from './user.entity';
+
+@Entity('course_access_keys')
+export class CourseAccessKey {
+  @PrimaryGeneratedColumn()
+  id: number;
+
+  @Column({
+    name: 'key',
+    type: 'uuid',
+    unique: true,
+    default: () => 'gen_random_uuid()',
+  })
+  key: UUID;
+
+  @ManyToOne(() => Course, (course) => course.keys)
+  @JoinColumn({ name: 'course_id' })
+  course: Course;
+
+  @Column({ name: 'course_id' })
+  courseId: number;
+
+  @ManyToOne(() => User, (owner) => owner.keys, {nullable: true})
+  @JoinColumn({ name: 'owner_id' })
+  owner: User | null;
+  
+  @Column({ name: 'owner_id', nullable: true })
+  ownerId: number | null;
+
+  @Column({ name: 'image', type: 'varchar' })
+  image: string;
+
+  @CreateDateColumn({ name: 'created_at', type: 'timestamptz' })
+  createdAt: Date;
+}

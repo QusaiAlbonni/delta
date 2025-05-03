@@ -11,11 +11,5 @@ export class UserUpdateDto {
   @IsString({ message: i18nValidationMessage('validation.isString') })
   @IsOptional()
   @MaxLength(50, { message: i18nValidationMessage('validation.maxLength') })
-  firstName?: string | null;
-
-  @ApiProperty({ example: 'Doe', required: false, maxLength: 50, type: 'string' })
-  @IsString({ message: i18nValidationMessage('validation.isString') })
-  @IsOptional()
-  @MaxLength(50, { message: i18nValidationMessage('validation.maxLength') })
-  lastName?: string | null;
+  name?: string | null;
 }

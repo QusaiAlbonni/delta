@@ -13,8 +13,7 @@ import { ApiProperty } from '@nestjs/swagger';
 enum OrderByEnum {
   createdAt = 'created_at',
   updatedAt = 'updated_at',
-  firstName = 'first_name',
-  lastName = 'last_name',
+  name= 'name',
   id = 'id',
 }
 
@@ -32,15 +31,6 @@ export class QueryUserDto {
   @IsOptional()
   @IsBoolean()
   isVerified?: boolean;
-
-  @ApiProperty({ example: 'true', type: 'boolean' })
-  @Transform(({ value }) => {
-    if (typeof value === 'boolean') return value;
-    else return value === 'true';
-  })
-  @IsOptional()
-  @IsBoolean()
-  isActive?: boolean;
 
   @ApiProperty({ example: '1', type: 'number', default: 1 })
   @IsOptional()

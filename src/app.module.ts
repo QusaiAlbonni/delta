@@ -26,6 +26,7 @@ import { EventEmitterModule } from '@nestjs/event-emitter';
 import { createKeyv } from '@keyv/redis';
 import { ContentModerationModule } from './content-moderation/content-moderation.module';
 import { TimeoutInterceptor } from './common/interceptor/timeout.interceptor';
+import { FieldModule } from './field/field.module';
 
 
 
@@ -91,6 +92,7 @@ import { TimeoutInterceptor } from './common/interceptor/timeout.interceptor';
     setupAdminJS(),
     NotificationsModule,
     ContentModerationModule,
+    FieldModule,
   ],
   providers: [
     {

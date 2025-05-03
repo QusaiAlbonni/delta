@@ -2,7 +2,7 @@
 
 import { INestApplication, ValidationPipe } from '@nestjs/common';
 import { Test } from '@nestjs/testing';
-import * as request from 'supertest';
+import request from 'supertest';
 import { AppModule } from '../src/app.module';
 import { useContainer } from 'class-validator';
 import helmet from 'helmet';
@@ -16,8 +16,7 @@ describe('E2E Tests', () => {
 
   // Default user details
   const userDto = {
-    firstName: 'John',
-    lastName: 'Doe',
+    name: 'joe',
     phone: '+9611234567',
     password: 'Str0ngP@ssword!',
   };
@@ -102,13 +101,11 @@ describe('E2E Tests', () => {
       const response = await request(app.getHttpServer())
         .patch('/users/me')
         .set('Authorization', `Bearer ${authToken}`)
-        .field('firstName', 'Updated')
-        .field('lastName', 'User')
+        .field('name', 'Updated')
         .attach('profilePicture', './test/assets/test.png', 'test.png')
         .expect(200);
 
-      expect(response.body.firstName).toBe('Updated');
-      expect(response.body.lastName).toBe('User');
+      expect(response.body.name).toBe('Updated');
     });
 
     it('should change the authenticated user password', async () => {
@@ -174,8 +171,7 @@ describe('E2E Tests', () => {
       // Seed an admin user via UsersService.
       const usersService = app.get(UsersService);
       const adminDto = {
-        firstName: 'Admin',
-        lastName: 'User',
+        name: 'Admin',
         phone: '+9610000000',
         password: 'Str0ngP@ssword!',
       };
@@ -201,8 +197,7 @@ describe('E2E Tests', () => {
 
     it('should approve a seller user', async () => {
       const sellerDto = {
-        firstName: 'Seller',
-        lastName: 'User',
+        name: 'Seller',
         phone: '+9611111111',
         password: 'Str0ngP@ssword!',
         isSeller: true,
@@ -211,8 +206,7 @@ describe('E2E Tests', () => {
       await sleep(1000);
       const createRes = await request(app.getHttpServer())
         .post('/users')
-        .field('firstName', sellerDto.firstName)
-        .field('lastName', sellerDto.lastName)
+        .field('name', sellerDto.name)
         .field('phone', sellerDto.phone)
         .field('password', sellerDto.password)
         .field('isSeller', sellerDto.isSeller.toString())
@@ -245,8 +239,7 @@ describe('E2E Tests', () => {
     it('should delete a user by admin', async () => {
       // Create a user to be deleted.
       const deleteUserDto = {
-        firstName: 'Delete',
-        lastName: 'Me',
+        name: 'Delete',
         phone: '+9619111111',
         password: 'Str0ngP@ssword!',
       };
@@ -282,8 +275,7 @@ describe('E2E Tests', () => {
 
     beforeAll(async () => {
       const tempUserDto = {
-        firstName: 'Temp',
-        lastName: 'User',
+        name: 'Temp',
         phone: '+9613333333',
         password: 'Str0ngP@ssword!',
       };

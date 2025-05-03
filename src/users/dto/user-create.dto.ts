@@ -16,26 +16,15 @@ export class UserCreateDto {
   @ApiProperty({
     example: 'John',
     required: false,
-    maxLength: 50,
-    type: 'string',
-  })
-  @IsString({ message: i18nValidationMessage('validation.isString', {firstName: i18nValidationMessage('validation.firstName')}) })
-  @IsOptional()
-  @MaxLength(50, {
-    message: i18nValidationMessage('validation.maxLength'),
-  })
-  firstName?: string | null;
-
-  @ApiProperty({
-    example: 'Doe',
-    required: false,
-    maxLength: 50,
+    maxLength: 255,
     type: 'string',
   })
   @IsString({ message: i18nValidationMessage('validation.isString') })
   @IsOptional()
-  @MaxLength(50, { message: i18nValidationMessage('validation.maxLength') })
-  lastName?: string | null;
+  @MaxLength(255, {
+    message: i18nValidationMessage('validation.maxLength'),
+  })
+  name?: string;
 
   @IsBoolean({ message: i18nValidationMessage('validation.isBoolean') })
   @IsOptional()

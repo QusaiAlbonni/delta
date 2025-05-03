@@ -63,92 +63,6 @@ export class AuthController {
     return await this.authService.logout(user);
   }
 
-  @ApiOperation({ summary: 'Sends account activation code' })
-  @ApiResponse({
-    status: HttpStatus.NO_CONTENT,
-    description: 'the code have been sent',
-  })
-  @ApiResponse({
-    status: HttpStatus.UNAUTHORIZED,
-    description:
-      'Unauthorized in case a user is not authenticated (missing token)',
-  })
-  @ApiResponse({
-    status: HttpStatus.CONFLICT,
-    description: 'The account is already active',
-  })
-  @ApiResponse({
-    status: HttpStatus.CONFLICT,
-    description: 'A past code is not yet expired',
-  })
-  @UseGuards(OpaqueAuthGuard)
-  @HttpCode(HttpStatus.NO_CONTENT)
-  @Post('/send-activation')
-  async sendActivation(@GetUser() user: User) {
-    return await this.authService.sendActivation(user);
-  }
-
-  @ApiOperation({ summary: 'Sends account activation code' })
-  @ApiBody({ type: ActivateAccountDto })
-  @ApiResponse({
-    status: HttpStatus.NO_CONTENT,
-    description: 'the code have been sent',
-  })
-  @ApiResponse({
-    status: HttpStatus.UNAUTHORIZED,
-    description:
-      'Unauthorized in case a user is not authenticated (missing token)',
-  })
-  @ApiResponse({
-    status: HttpStatus.CONFLICT,
-    description: 'The account is already active',
-  })
-  @ApiResponse({
-    status: HttpStatus.BAD_REQUEST,
-    description: 'incorrect activation token',
-  })
-  @UseGuards(OpaqueAuthGuard)
-  @HttpCode(HttpStatus.NO_CONTENT)
-  @Post('/activate-account')
-  async activateAccount(
-    @GetUser() user: User,
-    @Body() dto: ActivateAccountDto,
-  ) {
-    return this.authService.activateAccount(dto, user);
-  }
-
-  @ApiOperation({ summary: 'Sets a new password e.g: Forgot password' })
-  @ApiBody({ type: ResetPasswordVerifyDto })
-  @ApiResponse({
-    status: HttpStatus.NO_CONTENT,
-    description: 'the code has been verified',
-  })
-  @ApiResponse({
-    status: HttpStatus.BAD_REQUEST,
-    description: 'incorrect code or phone number',
-  })
-  @HttpCode(HttpStatus.NO_CONTENT)
-  @Post('/reset-password/verify-token')
-  async verifyResetPasswordToken(@Body() dto: ResetPasswordVerifyDto) {
-    await this.authService.verifyResetPasswordToken(dto);
-  }
-
-  @ApiOperation({ summary: 'Sets a new password' })
-  @ApiBody({ type: ResetPasswordConfirmDto })
-  @ApiResponse({
-    status: HttpStatus.BAD_REQUEST,
-    description: 'Something went wrong',
-  })
-  @ApiResponse({
-    status: HttpStatus.NO_CONTENT,
-    description: 'Password successfully reset',
-  })
-  @HttpCode(HttpStatus.NO_CONTENT)
-  @Post('/reset-password/confirm')
-  async confirmResetPassword(@Body() dto: ResetPasswordConfirmDto) {
-    await this.authService.confirmPasswordReset(dto);
-  }
-
   @ApiOperation({ summary: 'Sets a new password' })
   @ApiResponse({
     status: HttpStatus.OK,
@@ -173,25 +87,4 @@ export class AuthController {
     return this.authService.setPassword(user, dto);
   }
 
-  @ApiOperation({
-    summary: 'Request a password reset, sends a code to user phone or email',
-  })
-  @ApiBody({ type: ResetPasswordDto })
-  @ApiResponse({
-    status: HttpStatus.OK,
-    description: 'The Code have been sent',
-  })
-  @ApiResponse({
-    status: HttpStatus.BAD_REQUEST,
-    description: 'Something went wrong',
-  })
-  @ApiResponse({
-    status: HttpStatus.CONFLICT,
-    description: 'Past Code is not yet expired',
-  })
-  @HttpCode(HttpStatus.NO_CONTENT)
-  @Post('/reset-password')
-  async resetPassword(@Body() dto: ResetPasswordDto) {
-    return this.authService.resetPassword(dto);
-  }
 }

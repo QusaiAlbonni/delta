@@ -1,0 +1,57 @@
+import {
+  Column,
+  CreateDateColumn,
+  Entity,
+  JoinColumn,
+  ManyToMany,
+  ManyToOne,
+  OneToMany,
+  PrimaryGeneratedColumn,
+  UpdateDateColumn,
+} from 'typeorm';
+import { Subject } from './subject.entity';
+import { User } from './user.entity';
+import { CourseAccessKey } from './course-view-keys.entity';
+import { CourseVideo } from './course-video.entity';
+import { CourseFile } from './course-files.entity';
+
+@Entity('courses')
+export class Course {
+  @PrimaryGeneratedColumn()
+  id: number;
+
+  @Column({ name: 'title', type: 'varchar', length: 50 })
+  title: string;
+
+  @Column({ name: 'description', type: 'varchar', length: 2048 })
+  description: string;
+
+  @ManyToOne(() => Subject, (subject) => subject.courses)
+  @JoinColumn({ name: 'subject_id' })
+  subject: Subject;
+
+  @Column({ name: 'subject_id' })
+  subjectId: number;
+
+  @ManyToOne(() => User, (teacher) => teacher.courses)
+  @JoinColumn({ name: 'teacher_id' })
+  teacher: User;
+
+  @Column({ name: 'teacher_id' })
+  teacherId: number;
+
+  @OneToMany(() => CourseAccessKey, (key) => key.course)
+  keys: CourseAccessKey[];
+
+  @OneToMany(() => CourseVideo, (video) => video.course)
+  videos: CourseVideo[];
+
+  @OneToMany(() => CourseFile, (file) => file.course)
+  files: CourseFile[];
+
+  @CreateDateColumn({ name: 'created_at', type: 'timestamptz' })
+  createdAt: Date;
+
+  @UpdateDateColumn({ name: 'updated_at', type: 'timestamptz' })
+  updatedAt: Date;
+}

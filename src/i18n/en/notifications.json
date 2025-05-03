@@ -1,24 +1,2 @@
 {
-  "sellerApprovedTitle": "Your submission to Arabesk as a Seller was approved!",
-  "sellerApprovedBody": "{name}!\nYour submission as a Seller to Arabesk was approved, You can now add your",
-
-  "orderCancelledByCustomerTitle": "Order #{orderId} cancelled by {cancellerName}",
-  "orderCancelledByCustomerBody": "We’re sorry, but your order #{orderId} was cancelled by {cancellerName}. If you have any questions, please contact support.",
-  "orderCancelledBySellerTitle": "Your order #{orderId} has been cancelled",
-  "orderCancelledBySellerBody": "Order #{orderId} was cancelled by {cancellerName}. We apologize for the inconvenience.",
-  
-  "orderPlacedTitle": "New order received: #{orderId}",
-  "orderPlacedBody": "You have a new order (ID: #{orderId}). Please process it as soon as possible.",
-  
-  "batchCompletedTitle": "Your order batch is complete",
-  "batchCompletedBody": "All items in your order batch have been processed successfully.",
-  
-  "orderShippedTitle": "Your order #{orderId} has shipped",
-  "orderShippedBody": "Good news! Your order #{orderId} is on its way.",
-  
-  "orderDeliveredTitle": "Your order #{orderId} has been delivered",
-  "orderDeliveredBody": "Your order #{orderId} has arrived. Enjoy!",
-  
-  "orderProcessingStartedTitle": "Processing started for order #{orderId}",
-  "orderProcessingStartedBody": "We’ve started processing your order #{orderId}. We’ll update you when it ships."
 }

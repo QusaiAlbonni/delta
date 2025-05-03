@@ -7,7 +7,7 @@ import { LegalDocResponseDto } from './legal-doc.dto';
 export class UserResponseDto {
   @ApiProperty({
     type: 'number',
-    description: 'the unque identifier of the user',
+    description: 'the unique identifier of the user',
     example: 1,
   })
   @Expose()
@@ -15,19 +15,11 @@ export class UserResponseDto {
 
   @ApiProperty({
     type: 'string',
-    description: 'the first name of the user',
+    description: 'the name of the user',
     example: 'John',
   })
   @Expose()
-  firstName?: string;
-
-  @ApiProperty({
-    type: 'string',
-    description: 'the last name of the user',
-    example: 'Doe',
-  })
-  @Expose()
-  lastName?: string;
+  name?: string | null;
 
   @ApiProperty({ example: '+9611234567', maxLength: 25, type: 'string' })
   @Expose()
@@ -45,13 +37,6 @@ export class UserResponseDto {
   @Exclude()
   isAuthenticated?: boolean;
 
-  @ApiProperty({
-    type: 'boolean',
-    description: 'if the user account is activated',
-    example: false,
-  })
-  @Expose()
-  isActive: boolean;
 
   @ApiProperty({
     type: 'string',

@@ -139,7 +139,7 @@ export class AuthService {
     const adminJSUser = {
       id: user.id.toString(),
       email: user.phone,
-      title: user.fullName,
+      title: user.fullName ?? undefined,
       avatarUrl:
         (await this.storageService.getFileUrl(user.profilePicture)) ??
         undefined,

@@ -10,6 +10,6 @@ import { NotificationsController } from './notifications.controller';
   imports: [TypeOrmModule.forFeature([Notification]), FcmModule, MessagingModule],
   exports: [NotificationsService],
   providers: [NotificationsService],
-  controllers: [NotificationsController]
+  controllers: []
 })
 export class NotificationsModule {}

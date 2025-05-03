@@ -23,13 +23,13 @@ export class UserEventListener {
         title: {
           key: 'notifications.sellerApprovedTitle',
           args: {
-            name: user.firstName,
+            name: user.name,
           },
         },
         body: {
           key: 'notifications.sellerApprovedBody',
           args: {
-            name: user.firstName,
+            name: user.name,
           },
         },
         type: UserEvent.SELLER_APPROVED,

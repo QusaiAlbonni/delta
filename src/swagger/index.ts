@@ -3,8 +3,8 @@ import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
 
 export function buildSwaggerDocument(app: INestApplication) {
   const config = new DocumentBuilder()
-    .setTitle('Supermarket API')
-    .setDescription('Supermarket API documentation')
+    .setTitle('Education Center API')
+    .setDescription('Education API documentation')
     .setVersion('1.0')
     .addBearerAuth()
     .addBearerAuth(

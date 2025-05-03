@@ -11,13 +11,12 @@ async function getUserInput() {
   });
   const question = (str: string) => new Promise<string>(resolve => rl.question(str, resolve));
 
-  const firstName = await question('Enter first name: ');
-  const lastName = await question('Enter last name: ');
+  const name = await question('Enter first name: ');
   const phone = await question('Enter phone: ');
   const password = await question('Enter password: ');
 
   rl.close();
-  return { firstName, lastName, phone, password };
+  return { name, phone, password};
 }
 
 async function createAdmin() {
