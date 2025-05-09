@@ -10,13 +10,9 @@ export class TwilioService implements SmsService, WhatsappService {
   private sender: string;
 
   constructor(configService: ConfigService) {
-    const accountSid = configService.get<string>('TWILIO_ACCOUNT_SID');
-    const authToken = configService.get<string>('TWILIO_AUTH_TOKEN');
-    const sender = configService.get<string>('TWILIO_PHONE_NUMBER');
-
-    if (!accountSid || !authToken || !sender) {
-      throw new InternalServerErrorException('Twilio configuration is missing');
-    }
+    const accountSid = configService.get<string>('TWILIO_ACCOUNT_SID') || '';
+    const authToken = configService.get<string>('TWILIO_AUTH_TOKEN') || '';
+    const sender = configService.get<string>('TWILIO_PHONE_NUMBER') || '';
 
     this.twilio = new Twilio(accountSid, authToken);
     this.sender = sender;

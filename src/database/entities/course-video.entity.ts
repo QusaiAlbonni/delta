@@ -1,4 +1,5 @@
 import {
+  BaseEntity,
   Column,
   CreateDateColumn,
   Entity,
@@ -10,7 +11,7 @@ import {
 import { Course } from './course.entity';
 
 @Entity('videos')
-export class CourseVideo {
+export class CourseVideo extends BaseEntity{
   @PrimaryGeneratedColumn()
   id: number;
 

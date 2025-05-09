@@ -1,4 +1,5 @@
 import {
+  BaseEntity,
   Column,
   CreateDateColumn,
   Entity,
@@ -6,13 +7,15 @@ import {
   ManyToOne,
   OneToMany,
   PrimaryGeneratedColumn,
+  Unique,
   UpdateDateColumn,
 } from 'typeorm';
 import { Field } from './field.entity';
 import { Course } from './course.entity';
 
 @Entity('subject')
-export class Subject {
+@Unique(['title', 'field'])
+export class Subject extends BaseEntity{
   @PrimaryGeneratedColumn()
   id: number;
 

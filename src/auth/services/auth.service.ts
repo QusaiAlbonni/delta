@@ -55,7 +55,7 @@ export class AuthService {
       return null;
     }
 
-    const user = await this.userService.findById(tokenRecord.user.id);
+    const user = tokenRecord.user;
     if (!user) {
       return null;
     }

@@ -1,5 +1,6 @@
 import { UUID } from 'crypto';
 import {
+  BaseEntity,
   Column,
   CreateDateColumn,
   Entity,
@@ -11,7 +12,7 @@ import { Course } from './course.entity';
 import { User } from './user.entity';
 
 @Entity('course_access_keys')
-export class CourseAccessKey {
+export class CourseAccessKey extends BaseEntity{
   @PrimaryGeneratedColumn()
   id: number;
 

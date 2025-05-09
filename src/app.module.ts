@@ -27,6 +27,7 @@ import { createKeyv } from '@keyv/redis';
 import { ContentModerationModule } from './content-moderation/content-moderation.module';
 import { TimeoutInterceptor } from './common/interceptor/timeout.interceptor';
 import { FieldModule } from './field/field.module';
+import { SubjectModule } from './subject/subject.module';
 
 
 
@@ -93,6 +94,7 @@ import { FieldModule } from './field/field.module';
     NotificationsModule,
     ContentModerationModule,
     FieldModule,
+    SubjectModule,
   ],
   providers: [
     {
