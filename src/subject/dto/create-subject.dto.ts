@@ -1,3 +1,4 @@
+import { Transform } from "class-transformer";
 import { IsInt, IsNotEmpty, IsNumber, IsPositive, IsString, MaxLength } from "class-validator";
 
 export class CreateSubjectDto {
@@ -9,5 +10,9 @@ export class CreateSubjectDto {
   @IsNotEmpty()
   @IsInt()
   @IsPositive()
+  @Transform(({ value }) => {
+    if (typeof value === 'number') return value;
+    else return parseInt(value);
+  })
   fieldId: number;
 }
