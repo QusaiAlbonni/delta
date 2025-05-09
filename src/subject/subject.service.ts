@@ -99,7 +99,9 @@ export class SubjectService {
     if (updateSubjectDto.fieldId || updateSubjectDto.title){
       await this.throwIfExists(sub.fieldId, sub.title, sub.id);
     }
-
+    if (image && image.storageKey)
+      sub.image = image.storageKey;
+    
     const updatedSub = await this.subjectRepo.save(sub);
     return this.serialize(updatedSub);
   }
