@@ -7,6 +7,7 @@ import compression from 'compression';
 import { I18nValidationExceptionFilter, I18nValidationPipe } from 'nestjs-i18n';
 import { buildSwaggerDocument } from './swagger';
 import bodyParser from 'body-parser';
+import { addCorsPolicy } from './cors';
 
 (BigInt.prototype as any).toJSON = function () {
   return this.toString();
@@ -24,6 +25,7 @@ async function bootstrap() {
   app.useGlobalFilters(
     new I18nValidationExceptionFilter({ detailedErrors: false }),
   );
+  addCorsPolicy(app);
   app.use(helmet());
   app.use(compression());
   app.use(bodyParser.urlencoded({ extended: true }));
