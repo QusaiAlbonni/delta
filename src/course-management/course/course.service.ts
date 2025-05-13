@@ -1,5 +1,9 @@
-import { Course, CourseAccessKey, User } from '@/database/entities';
-import { ForbiddenException, Injectable, NotFoundException } from '@nestjs/common';
+import { Course, CourseAccessKey, CourseView, User } from '@/database/entities';
+import {
+  ForbiddenException,
+  Injectable,
+  NotFoundException,
+} from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { CreateCourseDto } from './dto/create.dto';
@@ -15,12 +19,14 @@ import { findByPkOrThrow } from '@/database/utils/find-or-throw';
 import { escapeLike, mergeDefined } from '@/common/utils';
 import { CourseQueryDto } from './dto/query.dto';
 import { paginate, Pagination } from 'nestjs-typeorm-paginate';
-import { filterContentByVisibility } from './utils';
+import { filterContentByVisibility, getTotalCourseTime } from './utils';
+import { StoredFile } from '@/storage/types/file';
 
 @Injectable()
 export class CourseService {
   constructor(
     @InjectRepository(Course) private readonly courseRepo: Repository<Course>,
+    @InjectRepository(CourseView) private readonly courseViewRepo: Repository<CourseView>,
     @InjectRepository(CourseAccessKey)
     private readonly keyRepo: Repository<CourseAccessKey>,
     private readonly subService: SubjectService,
@@ -44,7 +50,7 @@ export class CourseService {
     return plainToInstance(dto, instance);
   }
 
-  serializePaginated<T extends Course>(paginated: Pagination<T>) {
+  serializePaginated<T extends Course | CourseView>(paginated: Pagination<T>) {
     return plainToInstance(PaginatedCourseResponseDto, paginated);
   }
 
@@ -52,17 +58,26 @@ export class CourseService {
     return await findByPkOrThrow(this.courseRepo, { id }, 'Course Not Found.');
   }
 
-  async create(teacher: User, createCourseDto: CreateCourseDto) {
+  async create(
+    teacher: User,
+    createCourseDto: CreateCourseDto,
+    image: StoredFile | null,
+  ) {
     const subject = await this.subService.findByIdOrThrow(
       createCourseDto.subjectId,
     );
+    let imageKey: string | null = null;
+    if (image && image.storageKey) imageKey = image.storageKey;
+
     const createData = this.courseRepo.create({
       ...createCourseDto,
       teacher,
       subject,
+      image: imageKey,
     });
+
     const saved = await this.courseRepo.save(createData);
-    const serialized = this.serialize(saved);    
+    const serialized = this.serialize(saved);
 
     return serialized;
   }
@@ -71,15 +86,19 @@ export class CourseService {
     return course.teacherId === user.id;
   }
 
-  canDelete(user: User, course: Course){
-    if (user.isAdminUser)
-      return true
+  canDelete(user: User, course: Course) {
+    if (user.isAdminUser) return true;
     return course.teacherId === user.id;
   }
 
-  async update(id: number, teacher: User, updateCourseDto: UpdateCourseDto) {
-    const course = await this.findByIdOrThrow(id);
-
+  async update(
+    id: number,
+    teacher: User,
+    updateCourseDto: UpdateCourseDto,
+    image: StoredFile | null,
+  ) {
+    let course = await this.findByIdOrThrow(id);
+    console.log(updateCourseDto);
     if (!this.canUpdate(teacher, course)) throw new ForbiddenException();
 
     if (
@@ -92,7 +111,11 @@ export class CourseService {
       course.subjectId = sub.id;
     }
 
-    mergeDefined(course, updateCourseDto);
+    if (image && image.storageKey){
+      course.image = image.storageKey;
+    }
+
+    course = mergeDefined(course, updateCourseDto);
 
     const saved = await this.courseRepo.save(course);
 
@@ -114,7 +137,7 @@ export class CourseService {
   }
 
   buildQB(query: CourseQueryDto) {
-    const qb = this.courseRepo.createQueryBuilder('course');
+    const qb = this.courseViewRepo.createQueryBuilder('course');
 
     if (query.search) {
       const rawSearch = query.search?.toLowerCase() ?? '';
@@ -132,30 +155,39 @@ export class CourseService {
   async findOne(id: number, user: User | null) {
     const course = await this.courseRepo.findOne({
       where: { id },
-      relations: ['videos', 'files'],
+      relations: ['videos', 'files', 'teacher'],
     });
-    if (!course)
-      throw new NotFoundException('Course was not found');
+    if (!course) throw new NotFoundException('Course was not found');
 
     const canView = await this.canUserView(user, course);
 
     const serialized = this.serialize(course, true);
 
-    if (!canView)
-      filterContentByVisibility(serialized);
+    if (!canView) filterContentByVisibility(serialized);
 
-    return serialized
+    this.hydrateData(serialized);
+
+    return serialized;
+  }
+
+  hydrateData(dto: DetailedCourseResponseDto){
+    dto.totalPlayTime = getTotalCourseTime(dto);
+    dto.numOfVideos = dto.videos.length;
+    dto.numOfFiles = dto.files.length
   }
 
   async canUserView(user: User | null, course: Course) {
     if (!user) return false;
     if (user.isAdminUser) return true;
     if (user.id === course.teacherId) return true;
-    const keyExists = await this.keyRepo.existsBy({courseId: course.id, ownerId: user.id});
+    const keyExists = await this.keyRepo.existsBy({
+      courseId: course.id,
+      ownerId: user.id,
+    });
     return keyExists;
   }
 
-  async remove(id: number){
+  async remove(id: number) {
     const course = await this.findByIdOrThrow(id);
     await this.courseRepo.remove(course);
   }

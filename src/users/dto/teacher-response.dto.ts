@@ -16,6 +16,4 @@ export class TeacherResponseDto {
   @Expose()
   @FileUrlField()
   profilePicture: string;
-  @Expose()
-  country: string;
 }

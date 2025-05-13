@@ -11,7 +11,7 @@ import {
 import { Course } from './course.entity';
 import { Visibility } from '@/course-management/types/visibility.enum';
 
-@Entity('videos')
+@Entity('course_videos')
 export class CourseVideo extends BaseEntity {
   @PrimaryGeneratedColumn()
   id: number;

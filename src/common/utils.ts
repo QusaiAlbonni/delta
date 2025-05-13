@@ -10,7 +10,7 @@ export function isClassExtending(childClass: Function, parentClass: Function) {
 }
 export function mergeDefined<T>(obj: T, partial: Partial<T>): T {
   for (const key of Object.keys(partial)) {
-    const value = obj[key];
+    const value = partial[key];
     if (value !== undefined && value !== null) {
       obj[key] = value;
     }

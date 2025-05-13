@@ -17,14 +17,19 @@ import { CourseVideo } from './course-video.entity';
 import { CourseFile } from './course-files.entity';
 
 @Entity('courses')
-export class Course extends BaseEntity{
+export class Course extends BaseEntity {
   @PrimaryGeneratedColumn()
   id: number;
 
   @Column({ name: 'title', type: 'varchar', length: 50 })
   title: string;
 
-  @Column({ name: 'description', type: 'varchar', length: 2048, nullable: true })
+  @Column({
+    name: 'description',
+    type: 'varchar',
+    length: 2048,
+    nullable: true,
+  })
   description: string | null;
 
   @ManyToOne(() => Subject, (subject) => subject.courses)
@@ -40,6 +45,12 @@ export class Course extends BaseEntity{
 
   @Column({ name: 'teacher_id' })
   teacherId: number;
+
+  @Column({ name: 'image', type: 'varchar', length: 512, nullable: true})
+  image: string | null;
+
+  @Column({ name: 'price', type: 'int' })
+  price: number;
 
   @OneToMany(() => CourseAccessKey, (key) => key.course)
   keys: CourseAccessKey[];

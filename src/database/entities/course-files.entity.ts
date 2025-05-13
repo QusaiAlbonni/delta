@@ -12,7 +12,7 @@ import {
 import { Course } from './course.entity';
 import { Visibility } from '@/course-management/types/visibility.enum';
 
-@Entity('course_file')
+@Entity('course_files')
 export class CourseFile extends BaseEntity {
   @PrimaryGeneratedColumn()
   id: number;

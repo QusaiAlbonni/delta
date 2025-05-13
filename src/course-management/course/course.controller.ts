@@ -12,6 +12,8 @@ import {
   Delete,
   HttpStatus,
   HttpCode,
+  UseInterceptors,
+  UploadedFile,
 } from '@nestjs/common';
 import { CourseService } from './course.service';
 import { CreateCourseDto } from './dto/create.dto';
@@ -28,37 +30,55 @@ import { GetUser } from '@/common/decorator';
 import { OptionalOpaqueAuthGuard } from '@/auth/guard/optional-opaque.guard';
 import { ThrottlerGuard } from '@nestjs/throttler';
 import { Roles } from '@/auth/decorator';
+import { FileInterceptor } from '@nestjs/platform-express';
+import { imageFileFilter } from '@/storage/utils';
+import { StoredFile } from '@/storage/types/file';
+import { ApiMultipart } from '@/swagger';
 
 @UseGuards(ThrottlerGuard)
 @Controller('courses')
 export class CourseController {
   constructor(private readonly courseService: CourseService) {}
 
+  @ApiMultipart(CreateCourseDto, 'image')
   @Roles(Role.TEACHER)
   @Post()
+  @UseInterceptors(
+    FileInterceptor('image', {
+      fileFilter: imageFileFilter(),
+      limits: { fileSize: 2 * 1024 * 1024 },
+    }),
+  )
   @UseGuards(OpaqueAuthGuard, RolesGuard, VerifiedGuard)
   async create(
     @GetUser() teacher: User,
     @Body() dto: CreateCourseDto,
+    @UploadedFile() image: StoredFile | null,
   ): Promise<CourseResponseDto> {
-    return this.courseService.create(teacher, dto);
+    return this.courseService.create(teacher, dto, image);
   }
 
+  @ApiMultipart(CreateCourseDto, 'image')
+  @UseInterceptors(
+    FileInterceptor('image', {
+      fileFilter: imageFileFilter(),
+      limits: { fileSize: 2 * 1024 * 1024 },
+    }),
+  )
   @Patch(':id')
   @Roles(Role.TEACHER)
-  @UseGuards(OpaqueAuthGuard, RolesGuard, VerifiedGuard)  
+  @UseGuards(OpaqueAuthGuard, RolesGuard, VerifiedGuard)
   async update(
     @Param('id', ParseIntPipe) id: number,
     @GetUser() teacher: User,
     @Body() dto: UpdateCourseDto,
+    @UploadedFile() image: StoredFile | null
   ): Promise<CourseResponseDto> {
-    return this.courseService.update(id, teacher, dto);
+    return this.courseService.update(id, teacher, dto, image);
   }
 
   @Get()
-  async findAll(
-    @Query() query: CourseQueryDto,
-  ) {
+  async findAll(@Query() query: CourseQueryDto) {
     return this.courseService.findAll(query);
   }
 
@@ -75,7 +95,7 @@ export class CourseController {
   @HttpCode(HttpStatus.NO_CONTENT)
   @Roles(Role.ADMIN)
   @UseGuards(OpaqueAuthGuard, RolesGuard, VerifiedGuard)
-  async delete(@Param('id', ParseIntPipe) id: number){
+  async delete(@Param('id', ParseIntPipe) id: number) {
     await this.courseService.remove(id);
   }
 }

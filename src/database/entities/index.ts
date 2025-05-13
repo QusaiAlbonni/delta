@@ -10,3 +10,4 @@ export * from './course-video.entity';
 export * from './course.entity';
 export * from './course-view-keys.entity';
 export * from './subject.entity';
+export * from './detailed-course.entity'

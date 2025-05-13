@@ -12,3 +12,11 @@ export function filterContentByVisibility(course: DetailedCourseResponseDto) {
   course.canAccess = false;
   return course;
 }
+
+export function getTotalCourseTime(course: DetailedCourseResponseDto) {
+  let time = 0;
+  course.videos.forEach((vid) => {
+    time += vid.length;
+  });
+  return time;
+}
