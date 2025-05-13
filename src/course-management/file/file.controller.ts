@@ -22,12 +22,14 @@ import { FileInterceptor } from '@nestjs/platform-express';
 import { StoredFile } from '@/storage/types/file';
 import { pdfFileFilter } from '@/storage/utils';
 import { FileService } from './file.service';
+import { ApiMultipart } from '@/swagger';
 
 @UseGuards(ThrottlerGuard, OpaqueAuthGuard)
 @Controller('courses/:course_id/files')
 export class FileController {
   constructor(private readonly fileService: FileService) {}
 
+  @ApiMultipart(CreateFileDto, 'file')
   @UseGuards(RolesGuard)
   @UseInterceptors(
     FileInterceptor('file', {
