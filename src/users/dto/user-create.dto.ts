@@ -32,7 +32,7 @@ export class UserCreateDto {
     if (typeof value === 'boolean') return value;
     else return value === 'true';
   })
-  isSeller?: boolean | null;
+  isTeacher?: boolean | null;
 
   @ApiProperty({ example: '+9611234567', maxLength: 25, type: 'string' })
   @IsString({ message: i18nValidationMessage('validation.isString') })

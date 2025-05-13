@@ -4,11 +4,11 @@ import { FileUrlField } from '../../storage/decorator';
 
 @Exclude()
 export class TeacherResponseDto {
-  @ApiProperty({ description: 'The unique identifier of the seller', type: 'number', example: 1 })
+  @ApiProperty({ description: 'The unique identifier of the teacher', type: 'number', example: 1 })
   @Expose()
   id: number;
 
-  @ApiProperty({ description: 'Name of the seller', example: 'karam almadani', type: 'string' })
+  @ApiProperty({ description: 'Name of the teacher', example: 'karam almadani', type: 'string' })
   @Expose()
   name: string;
 

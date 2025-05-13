@@ -11,7 +11,7 @@ export class UpdateCourseDto{
 
   @IsOptional()
   @IsString()
-  @MaxLength(50)
+  @MaxLength(2048)
   description: string | null = null;
 
   @IsOptional()

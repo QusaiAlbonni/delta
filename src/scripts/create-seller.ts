@@ -22,8 +22,8 @@ async function getUserInput() {
 async function createSeller() {
   // Get seller input from the console
   const sellerDto = await getUserInput();
-  // Mark the DTO as a seller by setting isSeller to true
-  (sellerDto as any).isSeller = true; // if your DTO supports it
+  // Mark the DTO as a teacher by setting isTeacher to true
+  (sellerDto as any).isTeacher = true; // if your DTO supports it
 
   // Create a NestJS application context
   const app = await NestFactory.createApplicationContext(AppModule);

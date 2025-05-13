@@ -16,7 +16,7 @@ export class UserEventListener {
     private readonly notificationService: NotificationsService,
   ) {}
 
-  @OnEvent(UserEvent.SELLER_APPROVED)
+  @OnEvent(UserEvent.TEACHER_APPROVED)
   async onSellerApproved(user: User) {
     try {
       await this.notificationService.notifyUser(user.id, {
@@ -32,7 +32,7 @@ export class UserEventListener {
             name: user.name,
           },
         },
-        type: UserEvent.SELLER_APPROVED,
+        type: UserEvent.TEACHER_APPROVED,
       });
     } catch (e) {
       this.logger.error({

@@ -200,7 +200,7 @@ describe('E2E Tests', () => {
         name: 'Seller',
         phone: '+9611111111',
         password: 'Str0ngP@ssword!',
-        isSeller: true,
+        isTeacher: true,
       };
 
       await sleep(1000);
@@ -209,7 +209,7 @@ describe('E2E Tests', () => {
         .field('name', sellerDto.name)
         .field('phone', sellerDto.phone)
         .field('password', sellerDto.password)
-        .field('isSeller', sellerDto.isSeller.toString())
+        .field('isTeacher', sellerDto.isTeacher.toString())
         .attach('profilePicture', './test/assets/test.png', 'test.png')
         .expect(201);
 

@@ -166,20 +166,20 @@ export class UsersController {
   })
   @ApiResponse({
     status: 400,
-    description: 'user is not a seller',
+    description: 'user is not a teacher',
   })
   @Throttle({ default: { ttl: 1000, limit: 1 } })
   @UseGuards(OpaqueAuthGuard, ActiveGuard, RolesGuard)
   @Roles(Role.ADMIN)
   @Patch('/:id/approve')
-  async approveSeller(
+  async approveTeacher(
     @Param('id', ParseIntPipe) id: number,
     @Body('message') message?: string,
   ) {
-    await this.userService.approveSeller(id, message);
+    await this.userService.approveTeacher(id, message);
   }
   @ApiOperation({
-    description: 'disapproves of a Seller, Requires Admin permission',
+    description: 'disapproves of a Teachee, Requires Admin permission',
   })
   @UseGuards(OpaqueAuthGuard, ActiveGuard, RolesGuard)
   @Roles(Role.ADMIN)

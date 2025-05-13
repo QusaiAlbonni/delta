@@ -145,7 +145,7 @@ export class CourseService {
       const searchTerm = `%${escapedSearch}%`;
 
       qb.where(
-        `course.name ILIKE :search ESCAPE '\\' OR course.description ILIKE :search ESCAPE '\\'`,
+        `course.title ILIKE :search ESCAPE '\\' OR course.description ILIKE :search ESCAPE '\\'`,
         { search: searchTerm },
       );
     }

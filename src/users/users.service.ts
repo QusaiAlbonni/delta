@@ -106,18 +106,18 @@ export class UsersService {
 
     await this.checkPhoneNumberIsUnique(userDto.phone);
 
-    const isSeller = userDto.isSeller;
+    const isTeacher = userDto.isTeacher;
     const userData = userDto;
 
     const hash = await this.authService.hashPassword(userDto.password);
-    const role = this.determineRole(isSeller || false, isAdmin);
+    const role = this.determineRole(isTeacher || false, isAdmin);
 
     const userEntity = this.userRepository.create({
       phone: userData.phone,
       name: userData.name,
       password: hash,
       role,
-      isVerified: isSeller ? false : true,
+      isVerified: isTeacher ? false : true,
       profilePicture: profilePicture?.storageKey,
     });
 
@@ -150,9 +150,9 @@ export class UsersService {
     }
   }
 
-  private determineRole(isSeller: boolean, isAdmin: boolean): Role {
+  private determineRole(isTeacher: boolean, isAdmin: boolean): Role {
     if (isAdmin) return Role.ADMIN;
-    return isSeller ? Role.TEACHER : Role.USER;
+    return isTeacher ? Role.TEACHER : Role.USER;
   }
 
   async saveAndFetchUser(userEntity: User) {
@@ -186,24 +186,24 @@ export class UsersService {
     return result;
   }
 
-  async approveSeller(id: number, message?: string) {
-    const user = await this.getSellerToApprove(id);
+  async approveTeacher(id: number, message?: string) {
+    const user = await this.getTeacherToApprove(id);
 
     user.isVerified = true;
     const result = await this.userRepository.save(user);
 
-    this.logSellerApproval(result.id);
+    this.logTeacherApproval(result.id);
 
     if (message) {
       await this.notifyUser(user, message);
     }
 
-    this.eventEmitter.emit(UserEvent.SELLER_APPROVED, result);
+    this.eventEmitter.emit(UserEvent.TEACHER_APPROVED, result);
 
     return result;
   }
 
-  async getSellerToApprove(id: number): Promise<User> {
+  async getTeacherToApprove(id: number): Promise<User> {
     const user = await this.findById(id);
     if (!user) {
       throw new NotFoundException(['غير موجود']);
@@ -217,10 +217,10 @@ export class UsersService {
     return user;
   }
 
-  private logSellerApproval(sellerId: number) {
+  private logTeacherApproval(teacherId: number) {
     this.logger.info({
-      message: 'seller have been verified',
-      sellerId,
+      message: 'teacher have been verified',
+      teacherId: teacherId,
     });
   }
 
@@ -255,8 +255,8 @@ export class UsersService {
     const result = await this.deleteUser(id);
 
     this.logger.warn({
-      message: 'seller submission have been refused',
-      sellerPhone: user.phone,
+      message: 'teacher submission have been refused',
+      teacherPhone: user.phone,
     });
 
     if (!message) {

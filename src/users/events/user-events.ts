@@ -1,3 +1,3 @@
 export enum UserEvent {
-  SELLER_APPROVED= 'user.seller.approved'
+  TEACHER_APPROVED= 'user.teacher.approved'
 }

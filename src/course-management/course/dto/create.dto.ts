@@ -9,7 +9,7 @@ export class CreateCourseDto {
 
   @IsOptional()
   @IsString()
-  @MaxLength(50)
+  @MaxLength(2048)
   description: string | null = null;
 
   @IsInt()
