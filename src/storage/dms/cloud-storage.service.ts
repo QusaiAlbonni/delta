@@ -8,6 +8,7 @@ import {
 } from '@aws-sdk/client-s3';
 import { v4 as uuidv4 } from 'uuid';
 import { getSignedUrl } from '@aws-sdk/s3-request-presigner';
+import { Readable } from 'stream';
 
 const EXPIRATION_TIME: number = 60 * 60 * 10;
 
@@ -97,6 +98,29 @@ export class CloudStorageService {
       await this.client.send(command);
 
       return { message: 'File deleted successfully' };
+    } catch (error) {
+      throw new InternalServerErrorException(error);
+    }
+  }
+  async getFile(key: string) {
+    try {
+      const command = new GetObjectCommand({
+        Bucket: this.bucketName,
+        Key: `${key}`,
+      });
+
+      const { Body } = await this.client.send(command);
+
+      if (Body instanceof Readable) {
+        console.log('s')
+        const chunks: Buffer[] = [];
+        for await (const chunk of Body) {
+          chunks.push(Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk));
+        }
+        return Buffer.concat(chunks);
+      }
+
+      return Body;
     } catch (error) {
       throw new InternalServerErrorException(error);
     }

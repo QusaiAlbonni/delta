@@ -6,7 +6,8 @@ import { Subject } from '@/database/entities';
 import { FieldModule } from '@/field/field.module';
 
 @Module({
-  imports:[TypeOrmModule.forFeature([Subject]), FieldModule, FieldModule],
+  imports:[TypeOrmModule.forFeature([Subject]), FieldModule],
+  exports: [SubjectService],
   controllers: [SubjectController],
   providers: [SubjectService],
 })

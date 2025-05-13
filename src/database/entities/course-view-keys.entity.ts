@@ -12,7 +12,7 @@ import { Course } from './course.entity';
 import { User } from './user.entity';
 
 @Entity('course_access_keys')
-export class CourseAccessKey extends BaseEntity{
+export class CourseAccessKey extends BaseEntity {
   @PrimaryGeneratedColumn()
   id: number;
 
@@ -24,17 +24,17 @@ export class CourseAccessKey extends BaseEntity{
   })
   key: UUID;
 
-  @ManyToOne(() => Course, (course) => course.keys)
+  @ManyToOne(() => Course, (course) => course.keys, { onDelete: 'CASCADE' })
   @JoinColumn({ name: 'course_id' })
   course: Course;
 
   @Column({ name: 'course_id' })
   courseId: number;
 
-  @ManyToOne(() => User, (owner) => owner.keys, {nullable: true})
+  @ManyToOne(() => User, (owner) => owner.keys, { nullable: true })
   @JoinColumn({ name: 'owner_id' })
   owner: User | null;
-  
+
   @Column({ name: 'owner_id', nullable: true })
   ownerId: number | null;
 

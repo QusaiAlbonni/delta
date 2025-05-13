@@ -57,9 +57,10 @@ export class TokenService {
   }
 
   async findToken(token: string): Promise<Token | null> {
-    return this.tokenRepository.findOne({
-      where: { token },
-      relations: ['user'],
-    });
+    return await this.tokenRepository
+      .createQueryBuilder('token')
+      .leftJoinAndSelect('token.user', 'user')
+      .where('token.token = :token', { token })
+      .getOne();
   }
 }

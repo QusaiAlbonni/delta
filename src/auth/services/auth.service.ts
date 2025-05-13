@@ -104,6 +104,8 @@ export class AuthService {
       throw e;
     }
 
+    await this.tokenService.deleteAllTokens(user);
+
     const { token } = await this.storeOpaqueToken(user.id);
 
     return {

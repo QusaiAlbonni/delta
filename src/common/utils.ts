@@ -11,9 +11,13 @@ export function isClassExtending(childClass: Function, parentClass: Function) {
 export function mergeDefined<T>(obj: T, partial: Partial<T>): T {
   for (const key of Object.keys(partial)) {
     const value = obj[key];
-    if (value !== undefined) {
+    if (value !== undefined && value !== null) {
       obj[key] = value;
     }
   }
   return obj;
+}
+
+export function escapeLike(input: string): string {
+  return input.replace(/[%_\\]/g, match => '\\' + match);
 }

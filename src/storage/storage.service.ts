@@ -70,4 +70,12 @@ export class StorageService {
       return await this.localStorageService.deleteFile(key);
     }
   }
+
+  async getFile(key: string) {
+    if (this.isProduction) {
+      return await this.cloudStorageService.getFile(key);
+    } else {
+      return await this.localStorageService.getFile(key);
+    }
+  }
 }

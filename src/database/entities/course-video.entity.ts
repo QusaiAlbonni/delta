@@ -9,19 +9,28 @@ import {
   UpdateDateColumn,
 } from 'typeorm';
 import { Course } from './course.entity';
+import { Visibility } from '@/course-management/types/visibility.enum';
 
 @Entity('videos')
-export class CourseVideo extends BaseEntity{
+export class CourseVideo extends BaseEntity {
   @PrimaryGeneratedColumn()
   id: number;
 
   @Column({ name: 'key', type: 'varchar' })
-  key: string;
+  link: string;
 
   @Column({ name: 'length', type: 'int' })
   length: number;
 
-  @ManyToOne(() => Course, (course) => course.videos)
+  @Column({
+    name: 'visibility',
+    type: 'enum',
+    enum: Visibility,
+    default: Visibility.PRIVATE,
+  })
+  visibility: Visibility;
+
+  @ManyToOne(() => Course, (course) => course.videos, { onDelete: 'CASCADE' })
   @JoinColumn({ name: 'course_id' })
   course: Course;
 

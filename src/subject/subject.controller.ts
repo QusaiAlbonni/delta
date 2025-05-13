@@ -27,7 +27,7 @@ import { CreateSubjectDto } from './dto/create-subject.dto';
 import { SubjectQueryDto } from './dto/query.dto';
 
 @Controller('subjects')
-@UseGuards(OpaqueAuthGuard)
+@UseGuards()
 export class SubjectController {
   constructor(private readonly subjectService: SubjectService) {}
 
@@ -38,7 +38,7 @@ export class SubjectController {
       limits: { fileSize: 1024 * 1024 * 2 },
     }),
   )
-  @UseGuards(RolesGuard)
+  @UseGuards(OpaqueAuthGuard, RolesGuard)
   @Roles(Role.ADMIN)
   @Post()
   create(
@@ -65,7 +65,7 @@ export class SubjectController {
       limits: { fileSize: 1024 * 1024 * 2 },
     }),
   )
-  @UseGuards(RolesGuard)
+  @UseGuards(OpaqueAuthGuard, RolesGuard)
   @Roles(Role.ADMIN)
   @Patch(':id')
   update(
@@ -77,7 +77,7 @@ export class SubjectController {
   }
 
   @HttpCode(HttpStatus.NO_CONTENT)
-  @UseGuards(RolesGuard)
+  @UseGuards(OpaqueAuthGuard, RolesGuard)
   @Roles(Role.ADMIN)
   @Delete(':id')
   remove(@Param('id', ParseIntPipe) id: number) {

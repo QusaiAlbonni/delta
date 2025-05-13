@@ -12,7 +12,7 @@ export class LocalStorageService {
   constructor(private readonly configService: ConfigService) {
     const staticPath =
       this.configService.get<string>('STATIC_PATH') || 'public';
-    this.storagePath = path.join(__dirname, '..', staticPath);
+    this.storagePath = path.join(__dirname, '../../../../', staticPath);
     this.serveRoot = this.configService.get<string>('STATIC_ROOT') || '/static';
   }
 
@@ -56,7 +56,9 @@ export class LocalStorageService {
    * @returns An object containing the URL.
    */
   async getUrl(key: string, host?: string) {
-    host = host ? host : `http://localhost:${this.configService.get<string>('PORT')?? 3000}`;
+    host = host
+      ? host
+      : `http://localhost:${this.configService.get<string>('PORT') ?? 3000}`;
     try {
       const url = `${host}${this.serveRoot}/${key}`;
       return { url };
@@ -76,6 +78,15 @@ export class LocalStorageService {
       const filePath = path.join(this.storagePath, key);
       await fs.unlink(filePath);
       return { message: 'File deleted successfully' };
+    } catch (error) {
+      throw new InternalServerErrorException(error);
+    }
+  }
+
+  async getFile(key: string) {
+    try {
+      const filePath = path.join(this.storagePath, key);
+      return await fs.readFile(filePath);
     } catch (error) {
       throw new InternalServerErrorException(error);
     }

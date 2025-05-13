@@ -3,22 +3,35 @@ import {
   Column,
   CreateDateColumn,
   Entity,
+  IntegerType,
   JoinColumn,
   ManyToOne,
   PrimaryGeneratedColumn,
   UpdateDateColumn,
 } from 'typeorm';
 import { Course } from './course.entity';
+import { Visibility } from '@/course-management/types/visibility.enum';
 
 @Entity('course_file')
-export class CourseFile extends BaseEntity{
+export class CourseFile extends BaseEntity {
   @PrimaryGeneratedColumn()
   id: number;
 
   @Column({ name: 'key', type: 'varchar' })
-  key: string;
+  link: string;
 
-  @ManyToOne(() => Course, (course) => course.files)
+  @Column({
+    name: 'visibility',
+    type: 'enum',
+    enum: Visibility,
+    default: Visibility.PRIVATE,
+  })
+  visibility: Visibility;
+
+  @Column({ name: 'page_num', type: 'int' })
+  numOfPages: number;
+
+  @ManyToOne(() => Course, (course) => course.files, { onDelete: 'CASCADE' })
   @JoinColumn({ name: 'course_id' })
   course: Course;
 

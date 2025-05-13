@@ -1,0 +1,162 @@
+import { Course, CourseAccessKey, User } from '@/database/entities';
+import { ForbiddenException, Injectable, NotFoundException } from '@nestjs/common';
+import { InjectRepository } from '@nestjs/typeorm';
+import { Repository } from 'typeorm';
+import { CreateCourseDto } from './dto/create.dto';
+import { SubjectService } from '@/subject/subject.service';
+import {
+  CourseResponseDto,
+  DetailedCourseResponseDto,
+  PaginatedCourseResponseDto,
+} from './dto/response.dto';
+import { plainToInstance } from 'class-transformer';
+import { UpdateCourseDto } from './dto/update.dto';
+import { findByPkOrThrow } from '@/database/utils/find-or-throw';
+import { escapeLike, mergeDefined } from '@/common/utils';
+import { CourseQueryDto } from './dto/query.dto';
+import { paginate, Pagination } from 'nestjs-typeorm-paginate';
+import { filterContentByVisibility } from './utils';
+
+@Injectable()
+export class CourseService {
+  constructor(
+    @InjectRepository(Course) private readonly courseRepo: Repository<Course>,
+    @InjectRepository(CourseAccessKey)
+    private readonly keyRepo: Repository<CourseAccessKey>,
+    private readonly subService: SubjectService,
+  ) {}
+
+  serialize(instance: Course, detailed: true): DetailedCourseResponseDto;
+  serialize(instance: Course[], detailed: true): DetailedCourseResponseDto[];
+
+  serialize(instance: Course, detailed?: false): CourseResponseDto;
+  serialize(instance: Course[], detailed?: false): CourseResponseDto[];
+
+  serialize(
+    instance: Course | Course[],
+    detailed: boolean = false,
+  ):
+    | CourseResponseDto
+    | CourseResponseDto[]
+    | DetailedCourseResponseDto
+    | DetailedCourseResponseDto[] {
+    const dto = detailed ? DetailedCourseResponseDto : CourseResponseDto;
+    return plainToInstance(dto, instance);
+  }
+
+  serializePaginated<T extends Course>(paginated: Pagination<T>) {
+    return plainToInstance(PaginatedCourseResponseDto, paginated);
+  }
+
+  async findByIdOrThrow(id: number) {
+    return await findByPkOrThrow(this.courseRepo, { id }, 'Course Not Found.');
+  }
+
+  async create(teacher: User, createCourseDto: CreateCourseDto) {
+    const subject = await this.subService.findByIdOrThrow(
+      createCourseDto.subjectId,
+    );
+    const createData = this.courseRepo.create({
+      ...createCourseDto,
+      teacher,
+      subject,
+    });
+    const saved = await this.courseRepo.save(createData);
+    const serialized = this.serialize(saved);    
+
+    return serialized;
+  }
+
+  canUpdate(user: User, course: Course) {
+    return course.teacherId === user.id;
+  }
+
+  canDelete(user: User, course: Course){
+    if (user.isAdminUser)
+      return true
+    return course.teacherId === user.id;
+  }
+
+  async update(id: number, teacher: User, updateCourseDto: UpdateCourseDto) {
+    const course = await this.findByIdOrThrow(id);
+
+    if (!this.canUpdate(teacher, course)) throw new ForbiddenException();
+
+    if (
+      updateCourseDto.subjectId &&
+      course.subjectId !== updateCourseDto.subjectId
+    ) {
+      const sub = await this.subService.findByIdOrThrow(
+        updateCourseDto.subjectId,
+      );
+      course.subjectId = sub.id;
+    }
+
+    mergeDefined(course, updateCourseDto);
+
+    const saved = await this.courseRepo.save(course);
+
+    return this.serialize(saved);
+  }
+
+  async findAll(query: CourseQueryDto) {
+    const qb = this.buildQB(query);
+
+    const paginationOptions = {
+      limit: query.limit,
+      page: query.page,
+    };
+
+    const paginated = await paginate(qb, paginationOptions);
+
+    const serialized = this.serializePaginated(paginated);
+    return serialized;
+  }
+
+  buildQB(query: CourseQueryDto) {
+    const qb = this.courseRepo.createQueryBuilder('course');
+
+    if (query.search) {
+      const rawSearch = query.search?.toLowerCase() ?? '';
+      const escapedSearch = escapeLike(rawSearch);
+      const searchTerm = `%${escapedSearch}%`;
+
+      qb.where(
+        `course.name ILIKE :search ESCAPE '\\' OR course.description ILIKE :search ESCAPE '\\'`,
+        { search: searchTerm },
+      );
+    }
+    return qb;
+  }
+
+  async findOne(id: number, user: User | null) {
+    const course = await this.courseRepo.findOne({
+      where: { id },
+      relations: ['videos', 'files'],
+    });
+    if (!course)
+      throw new NotFoundException('Course was not found');
+
+    const canView = await this.canUserView(user, course);
+
+    const serialized = this.serialize(course, true);
+
+    if (!canView)
+      filterContentByVisibility(serialized);
+
+    return serialized
+  }
+
+  async canUserView(user: User | null, course: Course) {
+    if (!user) return false;
+    if (user.isAdminUser) return true;
+    if (user.id === course.teacherId) return true;
+    const keyExists = await this.keyRepo.existsBy({courseId: course.id, ownerId: user.id});
+    return keyExists;
+  }
+
+  async remove(id: number){
+    const course = await this.findByIdOrThrow(id);
+    await this.courseRepo.remove(course);
+  }
+}

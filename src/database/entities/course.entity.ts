@@ -24,8 +24,8 @@ export class Course extends BaseEntity{
   @Column({ name: 'title', type: 'varchar', length: 50 })
   title: string;
 
-  @Column({ name: 'description', type: 'varchar', length: 2048 })
-  description: string;
+  @Column({ name: 'description', type: 'varchar', length: 2048, nullable: true })
+  description: string | null;
 
   @ManyToOne(() => Subject, (subject) => subject.courses)
   @JoinColumn({ name: 'subject_id' })

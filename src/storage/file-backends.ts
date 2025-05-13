@@ -24,6 +24,7 @@ export function getDiskStorage(staticPath: string, pathName: string) {
       cb(null, path);
     },
     filename: (req, file: StoredFile, cb) => {
+      console.log(file);
       const extension = extname(file.originalname);
       const baseName = file.originalname
         .replace(/\s/g, '')

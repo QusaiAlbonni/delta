@@ -28,7 +28,7 @@ import { diskStorage } from 'multer';
 import { getDiskStorage } from '@/storage/file-backends';
 
 @Controller('fields')
-@UseGuards(OpaqueAuthGuard)
+@UseGuards()
 export class FieldController {
   constructor(private readonly fieldService: FieldService) {}
 
@@ -39,7 +39,7 @@ export class FieldController {
       limits: { fileSize: 1024 * 1024 * 2 },
     }),
   )
-  @UseGuards(RolesGuard)
+  @UseGuards(OpaqueAuthGuard, RolesGuard)
   @Roles(Role.ADMIN)
   @Post()
   create(
@@ -66,7 +66,7 @@ export class FieldController {
       limits: { fileSize: 1024 * 1024 * 2 },
     }),
   )
-  @UseGuards(RolesGuard)
+  @UseGuards(OpaqueAuthGuard, RolesGuard)
   @Roles(Role.ADMIN)
   @Patch(':id')
   update(
@@ -78,7 +78,7 @@ export class FieldController {
   }
 
   @HttpCode(HttpStatus.NO_CONTENT)
-  @UseGuards(RolesGuard)
+  @UseGuards(OpaqueAuthGuard, RolesGuard)
   @Roles(Role.ADMIN)
   @Delete(':id')
   remove(@Param('id') id: string) {

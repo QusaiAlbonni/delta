@@ -28,6 +28,7 @@ import { ContentModerationModule } from './content-moderation/content-moderation
 import { TimeoutInterceptor } from './common/interceptor/timeout.interceptor';
 import { FieldModule } from './field/field.module';
 import { SubjectModule } from './subject/subject.module';
+import { CourseManagementModule } from './course-management/course-management.module';
 
 
 
@@ -67,8 +68,8 @@ import { SubjectModule } from './subject/subject.module';
       useFactory: (config: ConfigService) => ({
         throttlers: [
           {
-            ttl: 10,
-            limit: seconds(1),
+            ttl: seconds(1),
+            limit: 5,
           },
         ],
         storage: getRedisThrottlerStorage(config),
@@ -95,6 +96,7 @@ import { SubjectModule } from './subject/subject.module';
     ContentModerationModule,
     FieldModule,
     SubjectModule,
+    CourseManagementModule,
   ],
   providers: [
     {
