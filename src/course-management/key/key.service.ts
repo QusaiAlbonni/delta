@@ -1,4 +1,9 @@
-import { ForbiddenException, Injectable, NotFoundException } from '@nestjs/common';
+import {
+  ConflictException,
+  ForbiddenException,
+  Injectable,
+  NotFoundException,
+} from '@nestjs/common';
 import { CreateKeyDto } from './dto/create-key.dto';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Course, CourseAccessKey, User } from '@/database/entities';
@@ -16,6 +21,7 @@ import {
   PaginationTypeEnum,
 } from 'nestjs-typeorm-paginate';
 import { findByPkOrThrow } from '@/database/utils/find-or-throw';
+import { UUID } from 'crypto';
 
 @Injectable()
 export class CourseKeyService {
@@ -53,6 +59,10 @@ export class CourseKeyService {
     return await findByPkOrThrow(this.keyRepo, { id });
   }
 
+  async findByKeyOrThrow(key: UUID) {
+    return await findByPkOrThrow(this.keyRepo, { key }, 'Invalid Key.');
+  }
+
   async create(createKeyDto: CreateKeyDto, courseId: number, user: User) {
     const course = await this.courseService.findByIdOrThrow(courseId);
     if (!this.canCreate(course, user))
@@ -64,6 +74,17 @@ export class CourseKeyService {
     const entities = this.keyRepo.create(results.generatedMaps);
 
     return this.serialize(entities);
+  }
+
+  async redeem(user: User, key: UUID) {
+    const entity = await this.findByKeyOrThrow(key);
+
+    if (entity.ownerId !== null)
+      throw new ConflictException('Key is already redeemed');
+
+    entity.ownerId = user.id;
+
+    return this.serialize(await this.keyRepo.save(entity));
   }
 
   async findAll(query: AccessKeyQueryDto, user: User) {
@@ -83,9 +104,8 @@ export class CourseKeyService {
   }
 
   async remove(id: number, courseId: number) {
-    const key = await this.keyRepo.findOneBy({id, courseId});
-    if (!key)
-      throw new NotFoundException('Key not found.')
+    const key = await this.keyRepo.findOneBy({ id, courseId });
+    if (!key) throw new NotFoundException('Key not found.');
 
     await this.keyRepo.remove(key);
   }
