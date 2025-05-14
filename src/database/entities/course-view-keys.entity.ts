@@ -35,11 +35,8 @@ export class CourseAccessKey extends BaseEntity {
   @JoinColumn({ name: 'owner_id' })
   owner: User | null;
 
-  @Column({ name: 'owner_id', nullable: true })
+  @Column({ name: 'owner_id', nullable: true, default: null })
   ownerId: number | null;
-
-  @Column({ name: 'image', type: 'varchar' })
-  image: string;
 
   @CreateDateColumn({ name: 'created_at', type: 'timestamptz' })
   createdAt: Date;
