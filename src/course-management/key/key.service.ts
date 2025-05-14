@@ -117,7 +117,7 @@ export class CourseKeyService {
       if (query.used) qb.andWhere('key.ownerId IS NOT NULL');
       else qb.andWhere('key.ownerId IS NULL');
     }
-    qb.orderBy('key.createdAt', 'DESC');
+    qb.orderBy('key.id', 'DESC');
     return qb;
   }
 
