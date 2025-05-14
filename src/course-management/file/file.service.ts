@@ -62,6 +62,7 @@ export class FileService {
     const data = this.fileRepo.create({
       visibility,
       courseId: course.id,
+      title: createFileDto.title,
       link: file.storageKey,
       numOfPages,
     });

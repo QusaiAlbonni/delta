@@ -26,7 +26,7 @@ import {
 } from './dto/response.dto';
 import { Role, User } from '@/database/entities';
 import { OpaqueAuthGuard, RolesGuard, VerifiedGuard } from '@/auth/guard';
-import { GetUser } from '@/common/decorator';
+import { FullUrl, GetUser } from '@/common/decorator';
 import { OptionalOpaqueAuthGuard } from '@/auth/guard/optional-opaque.guard';
 import { ThrottlerGuard } from '@nestjs/throttler';
 import { Roles } from '@/auth/decorator';
@@ -73,14 +73,14 @@ export class CourseController {
     @Param('id', ParseIntPipe) id: number,
     @GetUser() teacher: User,
     @Body() dto: UpdateCourseDto,
-    @UploadedFile() image: StoredFile | null
+    @UploadedFile() image: StoredFile | null,
   ): Promise<CourseResponseDto> {
     return this.courseService.update(id, teacher, dto, image);
   }
 
   @Get()
-  async findAll(@Query() query: CourseQueryDto) {
-    return this.courseService.findAll(query);
+  async findAll(@Query() query: CourseQueryDto, @FullUrl() route: string) {
+    return this.courseService.findAll(query, route);
   }
 
   @Get(':id')

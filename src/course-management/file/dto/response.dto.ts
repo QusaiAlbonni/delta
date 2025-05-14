@@ -7,6 +7,9 @@ export class FileResponseDto {
   @Expose()
   id: number;
 
+  @Expose()
+  title: string;
+
   /**
    * this link will only be visible if the user viewing it has permissions to or if its public otherwise null
    */

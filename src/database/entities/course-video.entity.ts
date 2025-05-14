@@ -16,6 +16,9 @@ export class CourseVideo extends BaseEntity {
   @PrimaryGeneratedColumn()
   id: number;
 
+  @Column({ name: 'title', type: 'varchar', length: 50 })
+  title: string;
+
   @Column({ name: 'key', type: 'varchar' })
   link: string;
 

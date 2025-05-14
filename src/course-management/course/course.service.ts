@@ -26,7 +26,8 @@ import { StoredFile } from '@/storage/types/file';
 export class CourseService {
   constructor(
     @InjectRepository(Course) private readonly courseRepo: Repository<Course>,
-    @InjectRepository(CourseView) private readonly courseViewRepo: Repository<CourseView>,
+    @InjectRepository(CourseView)
+    private readonly courseViewRepo: Repository<CourseView>,
     @InjectRepository(CourseAccessKey)
     private readonly keyRepo: Repository<CourseAccessKey>,
     private readonly subService: SubjectService,
@@ -111,7 +112,7 @@ export class CourseService {
       course.subjectId = sub.id;
     }
 
-    if (image && image.storageKey){
+    if (image && image.storageKey) {
       course.image = image.storageKey;
     }
 
@@ -122,12 +123,13 @@ export class CourseService {
     return this.serialize(saved);
   }
 
-  async findAll(query: CourseQueryDto) {
+  async findAll(query: CourseQueryDto, route: string) {
     const qb = this.buildQB(query);
 
     const paginationOptions = {
       limit: query.limit,
       page: query.page,
+      route
     };
 
     const paginated = await paginate(qb, paginationOptions);
@@ -148,6 +150,11 @@ export class CourseService {
         `course.title ILIKE :search ESCAPE '\\' OR course.description ILIKE :search ESCAPE '\\'`,
         { search: searchTerm },
       );
+    }
+    if (query.subjectId) {
+      qb.andWhere(`course.subjectId = :subjectId`, {
+        subjectId: query.subjectId,
+      });
     }
     return qb;
   }
@@ -170,10 +177,10 @@ export class CourseService {
     return serialized;
   }
 
-  hydrateData(dto: DetailedCourseResponseDto){
+  hydrateData(dto: DetailedCourseResponseDto) {
     dto.totalPlayTime = getTotalCourseTime(dto);
     dto.numOfVideos = dto.videos.length;
-    dto.numOfFiles = dto.files.length
+    dto.numOfFiles = dto.files.length;
   }
 
   async canUserView(user: User | null, course: Course) {

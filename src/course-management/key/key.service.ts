@@ -87,12 +87,13 @@ export class CourseKeyService {
     return this.serialize(await this.keyRepo.save(entity));
   }
 
-  async findAll(query: AccessKeyQueryDto, user: User) {
+  async findAll(query: AccessKeyQueryDto, user: User, route: string) {
     const qb = this.buildQB(query);
     this.filterByPermission(qb, user);
     const pagination = await paginate<CourseAccessKey>(qb, {
       limit: query.limit,
       page: query.page,
+      route,
       paginationType: PaginationTypeEnum.TAKE_AND_SKIP,
     });
 
