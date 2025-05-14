@@ -42,6 +42,7 @@ export class CourseController {
 
   @ApiMultipart(CreateCourseDto, 'image')
   @Roles(Role.TEACHER)
+  @UseGuards(VerifiedGuard)
   @Post()
   @UseInterceptors(
     FileInterceptor('image', {

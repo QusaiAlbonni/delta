@@ -14,7 +14,7 @@ import {
 } from '@nestjs/common';
 import { CourseKeyService } from './key.service';
 import { CreateKeyDto } from './dto/create-key.dto';
-import { OpaqueAuthGuard, RolesGuard } from '@/auth/guard';
+import { OpaqueAuthGuard, RolesGuard, VerifiedGuard } from '@/auth/guard';
 import { ThrottlerGuard } from '@nestjs/throttler';
 import { GetUser } from '@/common/decorator';
 import { Role, User } from '@/database/entities';
@@ -27,6 +27,7 @@ export class CourseKeyController {
   constructor(private readonly keyService: CourseKeyService) {}
 
   @Roles(Role.TEACHER, Role.ADMIN)
+  @UseGuards(VerifiedGuard)
   @Post('bulk')
   create(
     @Body() createKeyDto: CreateKeyDto,
@@ -37,6 +38,7 @@ export class CourseKeyController {
   }
 
   @Roles(Role.TEACHER, Role.ADMIN)
+  @UseGuards(VerifiedGuard)
   @Get()
   findAll(@Query() query: AccessKeyQueryDto, @GetUser() user: User) {
     return this.keyService.findAll(query, user);

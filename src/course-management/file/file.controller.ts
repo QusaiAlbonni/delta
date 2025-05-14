@@ -16,7 +16,7 @@ import { CreateFileDto } from './dto/create.dto';
 import { GetUser } from '@/common/decorator';
 import { Role, User } from '@/database/entities';
 import { ThrottlerGuard } from '@nestjs/throttler';
-import { OpaqueAuthGuard, RolesGuard } from '@/auth/guard';
+import { OpaqueAuthGuard, RolesGuard, VerifiedGuard } from '@/auth/guard';
 import { Roles } from '@/auth/decorator';
 import { FileInterceptor } from '@nestjs/platform-express';
 import { StoredFile } from '@/storage/types/file';
@@ -30,7 +30,7 @@ export class FileController {
   constructor(private readonly fileService: FileService) {}
 
   @ApiMultipart(CreateFileDto, 'file')
-  @UseGuards(RolesGuard)
+  @UseGuards(RolesGuard, VerifiedGuard)
   @UseInterceptors(
     FileInterceptor('file', {
       fileFilter: pdfFileFilter(),

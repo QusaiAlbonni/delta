@@ -14,7 +14,6 @@ import { NotificationsModule } from '@/notifications/notifications.module';
     TypeOrmModule.forFeature([User, LegalDoc]),
     forwardRef(() => AuthModule),
     StorageModule,
-    LegalDocsModule,
     PhoneModule,
     NotificationsModule
   ],
