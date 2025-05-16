@@ -90,6 +90,8 @@
     "file-type": "^16.5.4",
     "firebase-admin": "^13.3.0",
     "form-data-lite": "^1.0.3",
+    "google-auth-library": "^9.15.1",
+    "googleapis": "^148.0.0",
     "helmet": "^8.0.0",
     "humanize-duration": "^3.32.1",
     "humanize-duration-ts": "^2.1.1",
@@ -97,6 +99,7 @@
     "i18next": "^25.0.1",
     "i18next-fs-backend": "^2.6.0",
     "ioredis": "^5.6.1",
+    "iso8601-duration": "^2.1.2",
     "libphonenumber-js": "^1.12.5",
     "multer": "^1.4.5-lts.1",
     "multer-s3": "^3.0.1",
@@ -120,7 +123,9 @@
     "ultramsg-whatsapp-api": "^1.0.2",
     "uuid": "^11.1.0",
     "winston": "^3.17.0",
-    "winston-cloudwatch": "^6.3.0"
+    "winston-cloudwatch": "^6.3.0",
+    "youtube-metadata-from-url": "^1.0.3",
+    "ytdl-core": "^4.11.5"
   },
   "devDependencies": {
     "@commitlint/cli": "^19.8.0",

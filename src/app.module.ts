@@ -29,6 +29,7 @@ import { TimeoutInterceptor } from './common/interceptor/timeout.interceptor';
 import { FieldModule } from './field/field.module';
 import { SubjectModule } from './subject/subject.module';
 import { CourseManagementModule } from './course-management/course-management.module';
+import { YoutubeModule } from './youtube/youtube.module';
 
 
 
@@ -97,6 +98,7 @@ import { CourseManagementModule } from './course-management/course-management.mo
     FieldModule,
     SubjectModule,
     CourseManagementModule,
+    YoutubeModule,
   ],
   providers: [
     {

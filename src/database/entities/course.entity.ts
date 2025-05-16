@@ -3,6 +3,7 @@ import {
   Column,
   CreateDateColumn,
   Entity,
+  Index,
   JoinColumn,
   ManyToMany,
   ManyToOne,
@@ -16,6 +17,9 @@ import { CourseAccessKey } from './course-view-keys.entity';
 import { CourseVideo } from './course-video.entity';
 import { CourseFile } from './course-files.entity';
 
+@Index('idx_courses_title_description', ['title', 'description'])
+@Index('idx_courses_subject_id', ['subjectId'])
+@Index('idx_courses_teacher_id', ['teacherId'])
 @Entity('courses')
 export class Course extends BaseEntity {
   @PrimaryGeneratedColumn()

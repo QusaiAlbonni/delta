@@ -3,6 +3,7 @@ import {
   Column,
   CreateDateColumn,
   Entity,
+  Index,
   JoinColumn,
   ManyToOne,
   PrimaryGeneratedColumn,
@@ -11,6 +12,7 @@ import {
 import { Course } from './course.entity';
 import { Visibility } from '@/course-management/types/visibility.enum';
 
+@Index('idx_course_videos_course_id', ['courseId'])
 @Entity('course_videos')
 export class CourseVideo extends BaseEntity {
   @PrimaryGeneratedColumn()

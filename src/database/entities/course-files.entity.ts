@@ -3,6 +3,7 @@ import {
   Column,
   CreateDateColumn,
   Entity,
+  Index,
   IntegerType,
   JoinColumn,
   ManyToOne,
@@ -11,7 +12,7 @@ import {
 } from 'typeorm';
 import { Course } from './course.entity';
 import { Visibility } from '@/course-management/types/visibility.enum';
-
+@Index('idx_course_files', ['courseId'])
 @Entity('course_files')
 export class CourseFile extends BaseEntity {
   @PrimaryGeneratedColumn()

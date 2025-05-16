@@ -19,5 +19,11 @@ export function mergeDefined<T>(obj: T, partial: Partial<T>): T {
 }
 
 export function escapeLike(input: string): string {
-  return input.replace(/[%_\\]/g, match => '\\' + match);
+  return input.replace(/[%_\\]/g, (match) => '\\' + match);
 }
+
+export type FixedProps<T, K extends keyof T, V extends Pick<T, K>> = Omit<
+  T,
+  K
+> &
+  V;

@@ -4,6 +4,7 @@ import {
   Column,
   CreateDateColumn,
   Entity,
+  Index,
   JoinColumn,
   ManyToOne,
   PrimaryGeneratedColumn,
@@ -11,6 +12,8 @@ import {
 import { Course } from './course.entity';
 import { User } from './user.entity';
 
+@Index('idx_course_access_keys_course_id', ['courseId'])
+@Index('idx_course_access_keys_owner_id', ['ownerId'])
 @Entity('course_access_keys')
 export class CourseAccessKey extends BaseEntity {
   @PrimaryGeneratedColumn()

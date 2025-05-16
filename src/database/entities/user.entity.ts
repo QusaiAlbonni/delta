@@ -16,6 +16,7 @@ import { Notification } from './notification.entity';
 import { FCMDevice } from './fcm-device.entity';
 import { Course } from './course.entity';
 import { CourseAccessKey } from './course-view-keys.entity';
+import { FixedProps } from '@/common/utils';
 
 export enum Role {
   ADMIN = 'admin',
@@ -119,3 +120,27 @@ export class User extends BaseEntity {
     return this.role === Role.ADMIN;
   }
 }
+
+export type AdminUser = FixedProps<
+  InstanceType<typeof User>,
+  'role',
+  {
+    role: Role.ADMIN;
+  }
+>;
+
+export type TeacherUser = FixedProps<
+  InstanceType<typeof User>,
+  'role',
+  {
+    role: Role.TEACHER;
+  }
+>;
+
+export type CustomerUser = FixedProps<
+  InstanceType<typeof User>,
+  'role',
+  {
+    role: Role.USER;
+  }
+>;
