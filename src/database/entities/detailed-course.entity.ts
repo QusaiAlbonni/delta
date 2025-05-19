@@ -43,4 +43,7 @@ export class CourseView {
   
   @ViewColumn()
   numOfFiles: number;
+
+  @ViewColumn()
+  numOfPurchases: number;
 }

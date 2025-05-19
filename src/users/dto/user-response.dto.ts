@@ -21,6 +21,9 @@ export class UserResponseDto {
   @Expose()
   name?: string | null;
 
+  @Expose()
+  bio?: string | null;
+
   @ApiProperty({ example: '+9611234567', maxLength: 25, type: 'string' })
   @Expose()
   phone: string;

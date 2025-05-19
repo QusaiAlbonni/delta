@@ -26,6 +26,13 @@ export class UserCreateDto {
   })
   name?: string;
 
+  @IsString({ message: i18nValidationMessage('validation.isString') })
+  @IsOptional()
+  @MaxLength(2048, {
+    message: i18nValidationMessage('validation.maxLength'),
+  })
+  bio?: string | null;
+
   @IsBoolean({ message: i18nValidationMessage('validation.isBoolean') })
   @IsOptional()
   @Transform(({ value }) => {

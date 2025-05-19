@@ -32,6 +32,9 @@ export class User extends BaseEntity {
   @Column({ name: 'name', type: 'varchar', length: 255, nullable: true })
   name?: string | null;
 
+  @Column({ name: 'bio', type: 'varchar', length: 2048, nullable: true })
+  bio?: string | null;
+
   @Column({ name: 'phone', type: 'varchar', length: 25, unique: true })
   @Index({ unique: true })
   phone: string;

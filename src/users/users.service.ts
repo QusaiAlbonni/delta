@@ -23,6 +23,7 @@ import { WINSTON_MODULE_PROVIDER } from 'nest-winston';
 import { Logger } from 'winston';
 import { EventEmitter2 } from '@nestjs/event-emitter';
 import { UserEvent } from './events/user-events';
+import { mergeDefined } from '@/common/utils';
 
 @Injectable()
 export class UsersService {
@@ -78,7 +79,7 @@ export class UsersService {
     if (profilePicture) {
       user.profilePicture = profilePicture.storageKey;
     }
-    Object.assign(user, dto);
+    mergeDefined(user, dto);
     const result = await this.userRepository.save(user);
 
     this.logger.info({
@@ -115,6 +116,7 @@ export class UsersService {
     const userEntity = this.userRepository.create({
       phone: userData.phone,
       name: userData.name,
+      bio: userData.bio,
       password: hash,
       role,
       isVerified: isTeacher ? false : true,

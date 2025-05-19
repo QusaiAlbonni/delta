@@ -44,6 +44,9 @@ export class CourseResponseDto {
 
   @Expose()
   numOfFiles?: number | null;
+
+  @Expose()
+  numOfPurchases?: number | null;
 }
 
 @Exclude()
