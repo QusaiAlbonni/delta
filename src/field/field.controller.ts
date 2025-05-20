@@ -81,7 +81,7 @@ export class FieldController {
   @UseGuards(OpaqueAuthGuard, RolesGuard)
   @Roles(Role.ADMIN)
   @Delete(':id')
-  remove(@Param('id') id: string) {
+  remove(@Param('id', ParseIntPipe) id: number) {
     return this.fieldService.remove(+id);
   }
 }
