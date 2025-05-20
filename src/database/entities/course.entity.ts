@@ -36,7 +36,9 @@ export class Course extends BaseEntity {
   })
   description: string | null;
 
-  @ManyToOne(() => Subject, (subject) => subject.courses)
+  @ManyToOne(() => Subject, (subject) => subject.courses, {
+    onDelete: 'CASCADE',
+  })
   @JoinColumn({ name: 'subject_id' })
   subject: Subject;
 
@@ -50,7 +52,7 @@ export class Course extends BaseEntity {
   @Column({ name: 'teacher_id' })
   teacherId: number;
 
-  @Column({ name: 'image', type: 'varchar', length: 512, nullable: true})
+  @Column({ name: 'image', type: 'varchar', length: 512, nullable: true })
   image: string | null;
 
   @Column({ name: 'price', type: 'int' })

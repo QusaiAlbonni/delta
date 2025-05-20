@@ -15,14 +15,14 @@ import { Course } from './course.entity';
 
 @Entity('subject')
 @Unique(['title', 'field'])
-export class Subject extends BaseEntity{
+export class Subject extends BaseEntity {
   @PrimaryGeneratedColumn()
   id: number;
 
   @Column({ name: 'title', type: 'varchar', length: 50 })
   title: string;
 
-  @ManyToOne(() => Field, (field) => field.subjects)
+  @ManyToOne(() => Field, (field) => field.subjects, { onDelete: 'CASCADE' })
   @JoinColumn({ name: 'field_id' })
   field: Field;
 
