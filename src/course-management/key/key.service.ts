@@ -1,6 +1,7 @@
 import {
   ConflictException,
   ForbiddenException,
+  Inject,
   Injectable,
   NotFoundException,
 } from '@nestjs/common';
@@ -22,6 +23,8 @@ import {
 } from 'nestjs-typeorm-paginate';
 import { findByPkOrThrow } from '@/database/utils/find-or-throw';
 import { UUID } from 'crypto';
+import { WINSTON_MODULE_PROVIDER } from 'nest-winston';
+import { Logger } from 'winston';
 
 @Injectable()
 export class CourseKeyService {
@@ -29,6 +32,7 @@ export class CourseKeyService {
     @InjectRepository(CourseAccessKey)
     private readonly keyRepo: Repository<CourseAccessKey>,
     private readonly courseService: CourseService,
+    @Inject(WINSTON_MODULE_PROVIDER) private readonly logger: Logger,
   ) {}
 
   serialize(instance: Partial<CourseAccessKey> | Partial<CourseAccessKey>[]) {
@@ -83,8 +87,12 @@ export class CourseKeyService {
       throw new ConflictException('Key is already redeemed');
 
     entity.ownerId = user.id;
-
-    return this.serialize(await this.keyRepo.save(entity));
+    const saved = await this.keyRepo.save(entity);
+    this.logger.info(
+      `User with id ${user.id} redeemed a key for course ${entity.courseId}`,
+      { userPhone: user.phone, key },
+    );
+    return this.serialize(saved);
   }
 
   async findAll(query: AccessKeyQueryDto, user: User, route: string) {

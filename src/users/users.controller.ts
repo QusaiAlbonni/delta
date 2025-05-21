@@ -117,7 +117,7 @@ export class UsersController {
 
   // DELETE /users/me - Delete the authenticated user (static route)
   @UseGuards(OpaqueAuthGuard, RolesGuard)
-  @Roles(Role.TEACHER)
+  @Roles(Role.USER, Role.ADMIN)
   @HttpCode(HttpStatus.NO_CONTENT)
   @Delete('/me')
   async deleteUserMe(@GetUser('id') id: number) {
