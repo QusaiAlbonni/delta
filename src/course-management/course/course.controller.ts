@@ -59,6 +59,16 @@ export class CourseController {
     return this.courseService.create(teacher, dto, image);
   }
 
+  @Get('me')
+  @UseGuards(OpaqueAuthGuard)
+  async findAllMe(
+    @GetUser() user: User,
+    @FullUrl() route: string,
+    @Query() query: CourseQueryDto
+  ): Promise<PaginatedCourseResponseDto> {
+    return this.courseService.findAllMine(query, route, user);
+  }
+
   @ApiMultipart(CreateCourseDto, 'image')
   @UseInterceptors(
     FileInterceptor('image', {

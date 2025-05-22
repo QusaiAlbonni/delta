@@ -129,7 +129,25 @@ export class CourseService {
     const paginationOptions = {
       limit: query.limit,
       page: query.page,
-      route
+      route,
+    };
+
+    const paginated = await paginate(qb, paginationOptions);
+
+    const serialized = this.serializePaginated(paginated);
+    return serialized;
+  }
+
+  async findAllMine(query: CourseQueryDto, route: string, user: User) {
+    const qb = this.buildQB(query);
+    qb.leftJoin('course_access_keys', 'key', 'key.courseId = course.id');
+
+    qb.andWhere('key.owner_id = :userId', { userId: user.id });
+
+    const paginationOptions = {
+      limit: query.limit,
+      page: query.page,
+      route,
     };
 
     const paginated = await paginate(qb, paginationOptions);
