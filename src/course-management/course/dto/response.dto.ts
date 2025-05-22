@@ -25,7 +25,7 @@ export class CourseResponseDto {
   description: string | null;
 
   @Expose()
-  subjectsId: number;
+  subjectId: number;
 
   @Expose()
   teacherId: number;
