@@ -19,7 +19,6 @@ import { AcceptLanguageResolver, I18nModule } from 'nestjs-i18n';
 import * as path from 'path';
 import { getRedisThrottlerStorage } from './storage/utils';
 import { AdModule } from './ad/ad.module';
-import { setupAdminJS } from './adminjs';
 import { ScheduleModule } from '@nestjs/schedule';
 import { NotificationsModule } from './notifications/notifications.module';
 import { EventEmitterModule } from '@nestjs/event-emitter';
@@ -93,7 +92,6 @@ import { ReportModule } from './report/report.module';
     }),
     AdModule,
     ScheduleModule.forRoot(),
-    setupAdminJS(),
     NotificationsModule,
     ContentModerationModule,
     FieldModule,
