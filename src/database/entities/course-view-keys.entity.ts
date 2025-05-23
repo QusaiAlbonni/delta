@@ -43,4 +43,8 @@ export class CourseAccessKey extends BaseEntity {
 
   @CreateDateColumn({ name: 'created_at', type: 'timestamptz' })
   createdAt: Date;
+
+  get used() : boolean {
+    return !!this.ownerId;
+  }
 }

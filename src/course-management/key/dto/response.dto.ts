@@ -17,6 +17,9 @@ export class CourseAccessKeyResponseDto {
   ownerId: number | null;
 
   @Expose()
+  used: boolean;
+
+  @Expose()
   createdAt: Date;
 }
 
