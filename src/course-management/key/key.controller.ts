@@ -44,13 +44,14 @@ export class CourseKeyController {
     return this.keyService.findAll(query, user, route);
   }
 
-  @Roles(Role.ADMIN)
+  @Roles(Role.ADMIN, Role.TEACHER)
   @Delete(':id')
   @HttpCode(HttpStatus.NO_CONTENT)
   remove(
     @Param('id', ParseIntPipe) id: number,
     @Param('course_id', ParseIntPipe) courseId: number,
+    @GetUser() user: User
   ) {
-    return this.keyService.remove(+id, courseId);
+    return this.keyService.remove(+id, courseId, user);
   }
 }

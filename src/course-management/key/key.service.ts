@@ -8,7 +8,11 @@ import {
 import { CreateKeyDto } from './dto/create-key.dto';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Course, CourseAccessKey, User } from '@/database/entities';
-import { Repository, SelectQueryBuilder } from 'typeorm';
+import {
+  OptimisticLockVersionMismatchError,
+  Repository,
+  SelectQueryBuilder,
+} from 'typeorm';
 import { CourseService } from '../course/course.service';
 import { plainToInstance } from 'class-transformer';
 import {
@@ -112,11 +116,25 @@ export class CourseKeyService {
     throw new Error();
   }
 
-  async remove(id: number, courseId: number) {
-    const key = await this.keyRepo.findOneBy({ id, courseId });
-    if (!key) throw new NotFoundException('Key not found.');
-
-    await this.keyRepo.remove(key);
+  async remove(id: number, courseId: number, remover: User) {
+    if (remover.isAdminUser) {
+      const key = await this.keyRepo.findOneBy({ id, courseId });
+      if (!key) throw new NotFoundException('Key not found.');
+      await this.keyRepo.remove(key);
+      return;
+    }
+    await this.keyRepo.manager.transaction(async (manager) => {
+      const key = await manager.findOne(CourseAccessKey, {
+        where: { id, courseId },
+        lock: { mode: 'pessimistic_write' },
+        relations: ['course'],
+      });
+      if (!key) throw new NotFoundException('Key not found.');
+      if (key.course.teacherId !== remover.id || key.used)
+        throw new ForbiddenException();
+      await manager.remove(key);
+      return;
+    });
   }
 
   private buildQB(query: AccessKeyQueryDto) {
