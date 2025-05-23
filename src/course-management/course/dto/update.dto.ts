@@ -6,7 +6,7 @@ import { IsInt, IsNotEmpty, IsOptional, IsString, MaxLength, Min } from "class-v
 export class UpdateCourseDto{
   @IsOptional()
   @IsString()
-  @MaxLength(50)
+  @MaxLength(128)
   title: string;
 
   @IsOptional()

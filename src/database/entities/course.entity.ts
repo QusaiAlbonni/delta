@@ -25,7 +25,7 @@ export class Course extends BaseEntity {
   @PrimaryGeneratedColumn()
   id: number;
 
-  @Column({ name: 'title', type: 'varchar', length: 50 })
+  @Column({ name: 'title', type: 'varchar', length: 255 })
   title: string;
 
   @Column({
