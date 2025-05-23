@@ -40,8 +40,13 @@ export class CourseKeyController {
   @Roles(Role.TEACHER, Role.ADMIN)
   @UseGuards(VerifiedGuard)
   @Get()
-  findAll(@Query() query: AccessKeyQueryDto, @GetUser() user: User, @FullUrl() route: string) {
-    return this.keyService.findAll(query, user, route);
+  findAll(
+    @Query() query: AccessKeyQueryDto,
+    @GetUser() user: User,
+    @FullUrl() route: string,
+    @Param('course_id', ParseIntPipe) courseId: number,
+  ) {
+    return this.keyService.findAll(query, user, route, courseId);
   }
 
   @Roles(Role.ADMIN, Role.TEACHER)
@@ -50,7 +55,7 @@ export class CourseKeyController {
   remove(
     @Param('id', ParseIntPipe) id: number,
     @Param('course_id', ParseIntPipe) courseId: number,
-    @GetUser() user: User
+    @GetUser() user: User,
   ) {
     return this.keyService.remove(+id, courseId, user);
   }

@@ -101,8 +101,14 @@ export class CourseKeyService {
     return this.serialize(saved);
   }
 
-  async findAll(query: AccessKeyQueryDto, user: User, route: string) {
+  async findAll(
+    query: AccessKeyQueryDto,
+    user: User,
+    route: string,
+    courseId: number,
+  ) {
     const qb = this.buildQB(query);
+    qb.andWhere('key.course_id = :courseId', { courseId });
     this.filterByPermission(qb, user);
     const pagination = await paginate<CourseAccessKey>(qb, {
       limit: query.limit,
