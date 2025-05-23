@@ -67,6 +67,8 @@ export class Course extends BaseEntity {
   @OneToMany(() => CourseFile, (file) => file.course)
   files: CourseFile[];
 
+  canAccess: boolean = true;
+
   @CreateDateColumn({ name: 'created_at', type: 'timestamptz' })
   createdAt: Date;
 
