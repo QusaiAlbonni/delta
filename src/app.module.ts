@@ -105,11 +105,7 @@ import { ReportModule } from './report/report.module';
       provide: APP_FILTER,
       useClass: SentryGlobalFilter,
     },
-    IsUniqueConstraint,
-    {
-      provide: APP_INTERCEPTOR,
-      useClass: TimeoutInterceptor,
-    },
+    IsUniqueConstraint
   ],
 })
 export class AppModule {}
