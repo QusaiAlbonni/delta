@@ -3,6 +3,7 @@ import {
   ForbiddenException,
   Inject,
   Injectable,
+  InternalServerErrorException,
   NotFoundException,
 } from '@nestjs/common';
 import { CreateKeyDto } from './dto/create-key.dto';
@@ -29,6 +30,7 @@ import { findByPkOrThrow } from '@/database/utils/find-or-throw';
 import { UUID } from 'crypto';
 import { WINSTON_MODULE_PROVIDER } from 'nest-winston';
 import { Logger } from 'winston';
+import { InternalServerError } from '@aws-sdk/client-rekognition';
 
 @Injectable()
 export class CourseKeyService {
@@ -127,10 +129,15 @@ export class CourseKeyService {
       const key = await manager.findOne(CourseAccessKey, {
         where: { id, courseId },
         lock: { mode: 'pessimistic_write' },
-        relations: ['course'],
       });
+
       if (!key) throw new NotFoundException('Key not found.');
-      if (key.course.teacherId !== remover.id || key.used)
+
+      const course = await manager.findOneBy(Course, { id: key.courseId });
+
+      if (!course) throw new InternalServerErrorException();
+
+      if (course.teacherId !== remover.id || key.used)
         throw new ForbiddenException();
       await manager.remove(key);
       return;
