@@ -1,4 +1,4 @@
-# SuperMarket project
+# Delta Team project
 
 ## to run the app in development server first install:
 1. node.js
