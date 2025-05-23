@@ -12,6 +12,9 @@ export class TeacherResponseDto {
   @Expose()
   name: string;
 
+  @Expose()
+  bio: string;
+
   @ApiProperty({ description: 'URL of the picture', example: 'http://localhost:3000/file/image.jpg' })
   @Expose()
   @FileUrlField()
