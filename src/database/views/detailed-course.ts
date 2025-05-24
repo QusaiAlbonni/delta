@@ -25,7 +25,7 @@ export function getCourseView(connection: DataSource) {
     .addSelect('CAST(COUNT(DISTINCT ck.id) AS INTEGER)', 'numOfPurchases')
     .leftJoin('course_videos', 'cv', 'cv.course_id = c.id')
     .leftJoin('course_files', 'cf', 'cf.course_id = c.id')
-    .leftJoin('course_access_keys', 'ck', 'ck.course_id = c.id')
+    .leftJoin('course_access_keys', 'ck', '(ck.course_id = c.id AND (ck.owner_id IS NOT NULL))')
     .groupBy('c.id')
     .addGroupBy('c.title')
     .addGroupBy('c.description')

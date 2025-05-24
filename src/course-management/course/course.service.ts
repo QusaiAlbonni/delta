@@ -174,6 +174,7 @@ export class CourseService {
         subjectId: query.subjectId,
       });
     }
+    qb.orderBy('course.id', 'DESC');
     return qb;
   }
 
