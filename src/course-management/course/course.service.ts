@@ -123,8 +123,10 @@ export class CourseService {
     return this.serialize(saved);
   }
 
-  async findAll(query: CourseQueryDto, route: string) {
+  async findAll(query: CourseQueryDto, route: string, user?: User | null) {
     const qb = this.buildQB(query);
+    if (user && user.isTeacherUser)
+      qb.andWhere('course.teacherId = :teacherId', { teacherId: user.id });
 
     const paginationOptions = {
       limit: query.limit,
@@ -172,6 +174,11 @@ export class CourseService {
     if (query.subjectId) {
       qb.andWhere(`course.subjectId = :subjectId`, {
         subjectId: query.subjectId,
+      });
+    }
+    if (query.teacherId){
+      qb.andWhere(`course.teacherId = :teacherId`, {
+        teacherId: query.teacherId,
       });
     }
     qb.orderBy('course.id', 'DESC');

@@ -13,4 +13,10 @@ export class CourseQueryDto extends PaginationQueryDto {
   @IsPositive()
   @Type(() => Number)
   subjectId?: number;
+
+  @IsInt()
+  @IsPositive()
+  @IsOptional()
+  @Type(() => Number)
+  teacherId: number;
 }

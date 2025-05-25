@@ -64,7 +64,7 @@ export class CourseController {
   async findAllMe(
     @GetUser() user: User,
     @FullUrl() route: string,
-    @Query() query: CourseQueryDto
+    @Query() query: CourseQueryDto,
   ): Promise<PaginatedCourseResponseDto> {
     return this.courseService.findAllMine(query, route, user);
   }
@@ -88,9 +88,14 @@ export class CourseController {
     return this.courseService.update(id, teacher, dto, image);
   }
 
+  @UseGuards(OptionalOpaqueAuthGuard)
   @Get()
-  async findAll(@Query() query: CourseQueryDto, @FullUrl() route: string) {
-    return this.courseService.findAll(query, route);
+  async findAll(
+    @Query() query: CourseQueryDto,
+    @FullUrl() route: string,
+    @GetUser() user: User | null,
+  ) {
+    return this.courseService.findAll(query, route, user);
   }
 
   @Get(':id')
