@@ -30,7 +30,7 @@ export class CourseKeyRedemptionController {
   @Roles(Role.USER)
   @Post('redeem')
   redeem(@GetUser() user: User, @Body() body: RedeemKeyDto) {
-    const { key } = body;
-    return this.keyService.redeem(user, key);
+    const { key, courseId } = body;
+    return this.keyService.redeem(user, key, courseId);
   }
 }

@@ -19,6 +19,11 @@ async function bootstrap() {
     new I18nValidationPipe({
       transform: true,
       whitelist: true,
+      transformOptions: {
+        enableImplicitConversion: true,
+        excludeExtraneousValues: true,
+        exposeDefaultValues: true,
+      },
     }),
   );
   useContainer(app.select(AppModule), { fallbackOnErrors: true });

@@ -86,8 +86,11 @@ export class CourseKeyService {
     return this.serialize(entities);
   }
 
-  async redeem(user: User, key: UUID) {
+  async redeem(user: User, key: UUID, courseId: number) {
     const entity = await this.findByKeyOrThrow(key);
+
+    if (courseId !== entity.courseId)
+      throw new NotFoundException();
 
     if (entity.ownerId !== null)
       throw new ConflictException('Key is already redeemed');
