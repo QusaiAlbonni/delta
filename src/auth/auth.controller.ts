@@ -41,6 +41,10 @@ export class AuthController {
     status: 400,
     description: 'Phone or password is bad',
   })
+  @ApiResponse({
+    status: 472,
+    description: 'device mismatch',
+  })
   @ApiBody({ type: LoginDto })
   @HttpCode(HttpStatus.OK)
   @Post('/login')

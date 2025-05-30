@@ -2,6 +2,8 @@ import {
   BadRequestException,
   ConflictException,
   forwardRef,
+  HttpException,
+  HttpStatus,
   Inject,
   Injectable,
   InternalServerErrorException,
@@ -121,7 +123,7 @@ export class AuthService {
             error: error,
             phone: user.phone,
           });
-          throw e;
+          throw new HttpException('لم يتم التعرف على جهازك, تواصل مع خدمة العملاء', 472);
         }
         throw error;
       }
