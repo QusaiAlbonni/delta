@@ -25,7 +25,7 @@ export class NotificationsController {
   @Post('notify-all')
   @Roles(Role.ADMIN)
   async notifyAll(@Body() dto: NotifyAllDto){
-    await this.notifyAll(dto);
+    await this.notifService.notifyAll(dto);
   }
 
 }
