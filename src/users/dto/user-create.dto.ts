@@ -61,4 +61,9 @@ export class UserCreateDto {
   })
   @MaxLength(255)
   password: string;
+
+
+  @IsOptional()
+  @IsString()
+  deviceId?: string;
 }

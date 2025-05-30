@@ -32,6 +32,7 @@ export class TokenService {
     token: string,
     type: string,
     expiresAt: Date | null,
+    deviceId: string | null
   ): Promise<Token> {
     const user = await this.userRepository.findOneBy({ id: userId });
     if (!user) throw new Error('User not found');
@@ -41,6 +42,7 @@ export class TokenService {
       token,
       type,
       expiresAt,
+      deviceId
     });
 
     return this.tokenRepository.save(newToken);
@@ -50,9 +52,16 @@ export class TokenService {
     return crypto.randomBytes(size).toString('hex');
   }
 
-  async getUserToken(userId: number, type: string): Promise<Token | null> {
+  async findFirst(userId: number, type?: string): Promise<Token | null> {
     return this.tokenRepository.findOne({
       where: { user: { id: userId }, type },
+    });
+  }
+
+  async findLast(userId: number, type?: string) {
+    return await this.tokenRepository.findOne({
+      where: { userId, type },
+      order: { createdAt: 'DESC' },
     });
   }
 

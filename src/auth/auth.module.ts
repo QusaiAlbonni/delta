@@ -11,6 +11,7 @@ import { OtpModule } from './otp/otp.module';
 import { PhoneModule } from '../phone/phone.module';
 import { StorageModule } from '../storage/storage.module';
 import { OptionalOpaqueStrategy } from './strategy/opaque-optional.strategy';
+import { TokensCleanupService } from './tasks/clear-expired-tokens.task';
 
 @Module({
   imports: [
@@ -22,7 +23,7 @@ import { OptionalOpaqueStrategy } from './strategy/opaque-optional.strategy';
     StorageModule
   ],
   exports: [TokenService, AuthService],
-  providers: [AuthService, TokenService, OpaqueStrategy, OptionalOpaqueStrategy],
+  providers: [AuthService, TokenService, OpaqueStrategy, OptionalOpaqueStrategy, TokensCleanupService],
   controllers: [AuthController],
 })
 export class AuthModule {}

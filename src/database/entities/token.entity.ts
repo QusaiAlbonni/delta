@@ -11,6 +11,7 @@ import {
 } from 'typeorm';
 import { User } from './user.entity';
 
+@Index('idx_tokens_created_at', ['createdAt'])
 @Entity('tokens')
 export class Token extends BaseEntity {
   @PrimaryGeneratedColumn()
@@ -26,6 +27,9 @@ export class Token extends BaseEntity {
 
   @Column({ type: 'varchar', unique: true })
   token: string;
+
+  @Column({ type: 'varchar', name: 'device_id', nullable: true })
+  deviceId: string | null;
 
   @Column({ type: 'varchar', default: 'opaque' })
   type: string;

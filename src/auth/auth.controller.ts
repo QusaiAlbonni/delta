@@ -1,8 +1,11 @@
 import {
   Body,
   Controller,
+  Delete,
   HttpCode,
   HttpStatus,
+  Param,
+  ParseIntPipe,
   Patch,
   Post,
   UseGuards,
@@ -10,8 +13,8 @@ import {
 import { LoginDto } from './dto/login.dto';
 import { AuthService } from './services/auth.service';
 import { GetUser } from '../common/decorator';
-import { User } from '../database/entities';
-import { ActiveGuard, OpaqueAuthGuard } from './guard';
+import { Role, User } from '../database/entities';
+import { ActiveGuard, OpaqueAuthGuard, RolesGuard } from './guard';
 import { ActivateAccountDto, SetPasswordDto } from './dto';
 import {
   ResetPasswordDto,
@@ -21,13 +24,12 @@ import {
 import { ThrottlerGuard } from '@nestjs/throttler';
 import { ApiBody, ApiOperation, ApiResponse } from '@nestjs/swagger';
 import { AuthenticatedUserResponseDto } from './dto/authenticated-user.dto';
+import { Roles } from './decorator';
 
 @UseGuards(ThrottlerGuard)
 @Controller('auth')
 export class AuthController {
-  constructor(
-    private authService: AuthService,
-  ) {}
+  constructor(private authService: AuthService) {}
 
   @ApiOperation({ summary: 'Create a new user' })
   @ApiResponse({
@@ -87,4 +89,11 @@ export class AuthController {
     return this.authService.setPassword(user, dto);
   }
 
+  @HttpCode(HttpStatus.NO_CONTENT)
+  @Roles(Role.ADMIN)
+  @UseGuards(OpaqueAuthGuard, RolesGuard)
+  @Delete('/reset-all-sessions/:userId')
+  async resetSessions(@Param('userId', ParseIntPipe) userId: number) {
+    await this.authService.resetSessions(userId);
+  }
 }

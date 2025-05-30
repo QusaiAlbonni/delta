@@ -5,6 +5,7 @@ import {
   Inject,
   Injectable,
   InternalServerErrorException,
+  NotFoundException,
   UnauthorizedException,
 } from '@nestjs/common';
 import { TokenService } from './token.service';
@@ -27,6 +28,9 @@ import { AuthenticatedUserResponseDto } from '../dto/authenticated-user.dto';
 import { WINSTON_MODULE_PROVIDER } from 'nest-winston';
 import { Logger } from 'winston';
 import { StorageService } from '../../storage/storage.service';
+import { InvalidDeviceException } from '../exceptions/invalid-device.exception';
+import { TOKEN_EXPIRATION_TIME } from '../constants/token-expiration';
+import { messaging } from 'firebase-admin';
 
 @Injectable()
 export class AuthService {
@@ -74,6 +78,21 @@ export class AuthService {
     await this.tokenService.deleteToken(user.currentToken);
   }
 
+  async validateSingleDevice(user: User, deviceId: string) {
+    if (!user.isCustomerUser) return;
+    const lastToken = await this.tokenService.findLast(user.id);
+    if (!lastToken) return;
+    const now = new Date();
+    if (
+      lastToken.deviceId !== deviceId &&
+      lastToken.expiresAt &&
+      !lastToken.revoked &&
+      lastToken.expiresAt >= now
+    ) {
+      throw new InvalidDeviceException();
+    }
+  }
+
   async login(dto: LoginDto): Promise<AuthenticatedUserResponseDto> {
     const user = await this.userService.findByPhone(dto.phone);
 
@@ -81,7 +100,7 @@ export class AuthService {
 
     if (!user || !user.password) {
       if (user) {
-        this.logger.warn({
+        this.logger.info({
           message: 'failed user attempt to login',
           error: 'incorrect phone',
           phone: dto.phone,
@@ -90,13 +109,31 @@ export class AuthService {
       throw e;
     }
 
+    if (!dto.deviceId && user.isCustomerUser) throw e;
+
+    if (dto.deviceId) {
+      try {
+        await this.validateSingleDevice(user, dto.deviceId);
+      } catch (error) {
+        if (error instanceof InvalidDeviceException) {
+          this.logger.info({
+            message: 'User tried to login with a different device',
+            error: error,
+            phone: user.phone,
+          });
+          throw e;
+        }
+        throw error;
+      }
+    }
+
     const passowrdMatches = await this.verifyPassword(
       dto.password,
       user.password,
     );
 
     if (!passowrdMatches) {
-      this.logger.warn({
+      this.logger.info({
         message: 'failed user attempt to login',
         error: 'incorrect password',
         userId: user.id,
@@ -104,9 +141,15 @@ export class AuthService {
       throw e;
     }
 
-    await this.tokenService.deleteAllTokens(user);
+    if (user.isCustomerUser) await this.tokenService.deleteAllTokens(user);
 
-    const { token } = await this.storeOpaqueToken(user.id);
+    let expiration: 'default' | undefined | number = undefined;
+    if (user.isCustomerUser) expiration = 'default';
+    const { token } = await this.storeOpaqueToken(
+      user.id,
+      expiration,
+      dto.deviceId ?? null,
+    );
 
     return {
       access_token: token,
@@ -146,18 +189,30 @@ export class AuthService {
         (await this.storageService.getFileUrl(user.profilePicture)) ??
         undefined,
     };
-    console.log(adminJSUser);
 
     return adminJSUser;
   }
 
-  async storeOpaqueToken(userId: number): Promise<Token> {
+  async storeOpaqueToken(
+    userId: number,
+    expirationOffset?: number | null | 'default',
+    deviceId: string | null = null,
+  ): Promise<Token> {
     const tokenString = this.tokenService.generateOpaqueToken();
+
+    let expiresAt: Date | null = null;
+    if (expirationOffset) {
+      const now = new Date();
+      let offset = TOKEN_EXPIRATION_TIME;
+      if (!(expirationOffset === 'default')) offset = expirationOffset;
+      expiresAt = new Date(now.getTime() + offset);
+    }
     const token = await this.tokenService.createToken(
       userId,
       tokenString,
       'opaque',
-      null,
+      expiresAt,
+      deviceId,
     );
     return token;
   }
@@ -316,5 +371,11 @@ export class AuthService {
   }
   async verifyPassword(candidate: string, hash: string): Promise<boolean> {
     return argon.verify(hash, candidate);
+  }
+
+  async resetSessions(userId: number){
+    const user = await this.userService.findById(userId)
+    if (!user) throw new NotFoundException();
+    await this.tokenService.deleteAllTokens(user);
   }
 }

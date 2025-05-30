@@ -113,6 +113,9 @@ export class UsersService {
     const hash = await this.authService.hashPassword(userDto.password);
     const role = this.determineRole(isTeacher || false, isAdmin);
 
+    if (role === Role.USER && !userDto.deviceId)
+      throw new BadRequestException('Device Id is required for customer users');
+
     const userEntity = this.userRepository.create({
       phone: userData.phone,
       name: userData.name,
@@ -127,7 +130,9 @@ export class UsersService {
 
     this.logger.info({ message: 'Created new User', userId: savedUser.id });
 
-    const token = await this.authService.storeOpaqueToken(savedUser.id);
+    let expiration: 'default' | undefined | number = undefined;
+    if (savedUser.isCustomerUser) expiration = 'default';
+    const token = await this.authService.storeOpaqueToken(savedUser.id, expiration, userDto.deviceId);
 
     return {
       access_token: token.token,

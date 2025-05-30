@@ -73,7 +73,7 @@ export class SubjectController {
     @Body() updateSubjectDto: UpdateSubjectDto,
     @UploadedFile() image: StoredFile | null,
   ) {
-    return this.subjectService.update(+id, updateSubjectDto, null);
+    return this.subjectService.update(+id, updateSubjectDto, image);
   }
 
   @HttpCode(HttpStatus.NO_CONTENT)

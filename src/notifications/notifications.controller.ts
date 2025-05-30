@@ -1,11 +1,12 @@
 import { FullUrl, GetUser } from '@/common/decorator';
-import { Controller, Get, Query, UseGuards } from '@nestjs/common';
+import { Body, Controller, Get, Post, Query, UseGuards } from '@nestjs/common';
 import { NotificationQueryDto } from './dto';
 import { ThrottlerGuard } from '@nestjs/throttler';
 import { ActiveGuard, OpaqueAuthGuard } from '@/auth/guard';
 import { NotificationsService } from './notifications.service';
 import { Roles } from '@/auth/decorator';
 import { Role } from '@/database/entities';
+import { NotifyAllDto } from './dto/notify-all.dto';
 
 @UseGuards(ThrottlerGuard, OpaqueAuthGuard, ActiveGuard)
 @Controller('notifications')
@@ -20,4 +21,11 @@ export class NotificationsController {
   ) {
     return this.notifService.getUsersNotifications(userId, query, url);
   }
+
+  @Post('notify-all')
+  @Roles(Role.ADMIN)
+  async notifyAll(@Body() dto: NotifyAllDto){
+    await this.notifyAll(dto);
+  }
+
 }
