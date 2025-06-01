@@ -31,8 +31,7 @@
     "test:cov": "jest --coverage",
     "test:debug": "node --inspect-brk -r tsconfig-paths/register -r ts-node/register node_modules/.bin/jest --runInBand",
     "pretest:e2e": "npm run db:restart:test",
-    "test:e2e": "dotenv -e .env.test.local -- jest --no-cache --config ./test/jest-e2e.json",
-    "prepare": "husky"
+    "test:e2e": "dotenv -e .env.test.local -- jest --no-cache --config ./test/jest-e2e.json"
   },
   "dependencies": {
     "@2toad/profanity": "^3.1.1",
