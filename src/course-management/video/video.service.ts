@@ -1,4 +1,4 @@
-import { YtMetaDataService } from '@/youtube/yt-metadata';
+import { VideoMetadata, YtMetaDataService } from '@/youtube/yt-metadata';
 import {
   BadRequestException,
   ForbiddenException,
@@ -37,13 +37,13 @@ export class VideoService {
       throw new ForbiddenException('You cannot modify this course');
 
     try {
-      const info = await this.ytService.fromLink(createVideoDto.link);
+      const info = await this.getVideoInfo(createVideoDto.link);
       const data = this.vidRepo.create({
         link: createVideoDto.link,
         length: info.duration,
         title: info.title,
         courseId: courseId,
-        visibility: createVideoDto.visibility
+        visibility: createVideoDto.visibility,
       });
       const saved = await this.vidRepo.save(data);
 
@@ -57,11 +57,18 @@ export class VideoService {
     }
   }
 
+  async getVideoInfo(key: string): Promise<VideoMetadata> {
+    return await this.ytService.fromLink(key);
+  }
+
   async remove(courseId: number, id: number, user: User) {
     try {
-      const instance = await this.vidRepo.findOneOrFail({where:{ id, courseId }, relations: ['course']});
+      const instance = await this.vidRepo.findOneOrFail({
+        where: { id, courseId },
+        relations: ['course'],
+      });
       if (!this.courseService.canDelete(user, instance.course))
-        throw new ForbiddenException()
+        throw new ForbiddenException();
 
       await this.vidRepo.remove(instance);
     } catch (error) {

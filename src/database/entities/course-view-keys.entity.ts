@@ -34,7 +34,7 @@ export class CourseAccessKey extends BaseEntity {
   @Column({ name: 'course_id' })
   courseId: number;
 
-  @ManyToOne(() => User, (owner) => owner.keys, { nullable: true })
+  @ManyToOne(() => User, (owner) => owner.keys, { nullable: true, onDelete: 'CASCADE' })
   @JoinColumn({ name: 'owner_id' })
   owner: User | null;
 

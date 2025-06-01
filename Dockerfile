@@ -5,7 +5,7 @@ WORKDIR /app
 # ---- Install dependencies ----
 FROM base as deps
 COPY package*.json ./
-RUN npm install
+RUN npm install --production
 
 # ---- Build the app ----
 FROM base as build
