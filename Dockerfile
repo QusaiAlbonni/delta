@@ -6,6 +6,7 @@ WORKDIR /app
 FROM base as deps
 COPY package*.json ./
 RUN npm install
+RUN npm run migration:run
 
 # ---- Build the app ----
 FROM base as build
