@@ -10,7 +10,7 @@ RUN npm install
 # ---- Run migrations with dev dependencies ----
 FROM deps as migrate
 COPY . .
-RUN npm run migration:run
+RUN npm run migration:run && touch /app/.migrations-ran
 
 # ---- Build the app ----
 FROM base as build
@@ -31,6 +31,7 @@ ENV NODE_ENV=production
 
 COPY --from=build /app/dist ./dist
 COPY --from=prune /app/node_modules ./node_modules
+COPY --from=migrate /app/.migrations-ran /app/.migrations-ran
 COPY package*.json ./
 
 CMD ["npm", "run", "start:prod"]
