@@ -33,13 +33,13 @@ export class FcmController {
     @GetUser('id') userId: number,
     @Param('token') token: string,
   ) {
-    return this.update(dto, userId, token);
+    return this.fcmService.update(dto, userId, token);
   }
 
   @Delete('/:token')
   @HttpCode(HttpStatus.NO_CONTENT)
   delete(@GetUser('id') userId: number, @Param('token') token: string) {
-    return this.delete(userId, token);
+    return this.fcmService.delete(userId, token);
   }
 
   @Get()
