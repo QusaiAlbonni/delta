@@ -7,7 +7,7 @@ build:
   image: node:20
   script:
     - npm install
-    - npm run migrations:run
+    - npm run migration:run
   only:
     - master
   variables:
