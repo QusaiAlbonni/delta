@@ -7,7 +7,6 @@ FROM base as deps
 COPY package*.json ./
 RUN npm install
 
-
 # ---- Build the app ----
 FROM base as build
 COPY . .

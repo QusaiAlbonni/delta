@@ -37,7 +37,9 @@ export class FcmService {
     const existingDevice = await this.findByToken(createFcmDto.registrationId);
 
     if (existingDevice) {
-      throw new BadRequestException('Token already exists');
+      existingDevice.userId = userId;
+      const saved = await this.fcmRepository.save(existingDevice);
+      return plainToInstance(FcmDeviceResponseDto, saved);
     }
 
     const device = this.fcmRepository.create({

@@ -38,10 +38,7 @@ export class FcmController {
 
   @Delete('/:token')
   @HttpCode(HttpStatus.NO_CONTENT)
-  delete(
-    @GetUser('id') userId: number,
-    @Param('token') token: string,
-  ) {
+  delete(@GetUser('id') userId: number, @Param('token') token: string) {
     return this.delete(userId, token);
   }
 
