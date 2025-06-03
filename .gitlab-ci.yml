@@ -1,5 +1,17 @@
 stages:
+  - build
   - deploy
+
+build:
+  stage: build
+  image: node:20
+  script:
+    - npm install
+    - npm run migrations:run
+  only:
+    - master
+  variables:
+    DATABASE_URL: $DATABASE_URL
 
 fly-deploy:
   stage: deploy

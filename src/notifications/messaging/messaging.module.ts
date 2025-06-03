@@ -7,7 +7,7 @@ import { FcmModule } from '../fcm/fcm.module';
   providers: [
     {
       provide: MessagingService,
-      useExisting: FcmMessagingService,
+      useClass: FcmMessagingService,
     },
   ],
   exports: [MessagingService],

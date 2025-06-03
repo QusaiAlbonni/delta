@@ -12,6 +12,10 @@ import { PhoneModule } from '../phone/phone.module';
 import { StorageModule } from '../storage/storage.module';
 import { OptionalOpaqueStrategy } from './strategy/opaque-optional.strategy';
 import { TokensCleanupService } from './tasks/clear-expired-tokens.task';
+import { NotificationsModule } from '@/notifications/notifications.module';
+import { AuthEventListener } from './events/listeners/auth.events-listener';
+import { MessagingModule } from '@/notifications/messaging/messaging.module';
+import { AuthEventEmitter } from './events/emitters/auth.event-emitter';
 
 @Module({
   imports: [
@@ -20,10 +24,19 @@ import { TokensCleanupService } from './tasks/clear-expired-tokens.task';
     forwardRef(() => UsersModule),
     OtpModule,
     PhoneModule,
-    StorageModule
+    StorageModule,
+    MessagingModule,
   ],
   exports: [TokenService, AuthService],
-  providers: [AuthService, TokenService, OpaqueStrategy, OptionalOpaqueStrategy, TokensCleanupService],
+  providers: [
+    AuthService,
+    TokenService,
+    OpaqueStrategy,
+    OptionalOpaqueStrategy,
+    TokensCleanupService,
+    AuthEventListener,
+    AuthEventEmitter
+  ],
   controllers: [AuthController],
 })
 export class AuthModule {}

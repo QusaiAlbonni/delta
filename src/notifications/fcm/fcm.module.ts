@@ -8,7 +8,7 @@ import { FCMDevice } from '@/database/entities';
 
 @Module({
   imports: [TypeOrmModule.forFeature([FCMDevice])],
-  exports: [FcmMessagingService, FirebaseService],
+  exports: [FcmMessagingService, FirebaseService, FcmService],
   providers: [FcmMessagingService, FirebaseService, FcmService],
   controllers: [FcmController],
 })

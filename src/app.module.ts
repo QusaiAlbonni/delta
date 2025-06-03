@@ -35,7 +35,7 @@ import { ReportModule } from './report/report.module';
 
 @Module({
   imports: [
-    EventEmitterModule.forRoot({ wildcard: true }),
+    EventEmitterModule.forRoot({ wildcard: true, global: true }),
     CommonModule,
     DatabaseModule,
     UsersModule,

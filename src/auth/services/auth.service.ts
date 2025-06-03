@@ -33,6 +33,8 @@ import { StorageService } from '../../storage/storage.service';
 import { InvalidDeviceException } from '../exceptions/invalid-device.exception';
 import { TOKEN_EXPIRATION_TIME } from '../constants/token-expiration';
 import { messaging } from 'firebase-admin';
+import { AuthEventEmitter } from '../events/emitters/auth.event-emitter';
+import { AuthEventType } from '../events/models/auth.events';
 
 @Injectable()
 export class AuthService {
@@ -47,6 +49,7 @@ export class AuthService {
     configService: ConfigService,
     private storageService: StorageService,
     @Inject(WINSTON_MODULE_PROVIDER) private readonly logger: Logger,
+    private readonly eventEmitter: AuthEventEmitter,
   ) {
     this.otpTtl = parseInt(configService.get<string>('OTP_TTL') || '50000');
   }
@@ -123,7 +126,10 @@ export class AuthService {
             error: error,
             phone: user.phone,
           });
-          throw new HttpException('لم يتم التعرف على جهازك, تواصل مع خدمة العملاء', 472);
+          throw new HttpException(
+            'لم يتم التعرف على جهازك, تواصل مع خدمة العملاء',
+            472,
+          );
         }
         throw error;
       }
@@ -375,9 +381,11 @@ export class AuthService {
     return argon.verify(hash, candidate);
   }
 
-  async resetSessions(userId: number){
-    const user = await this.userService.findById(userId)
+  async resetSessions(userId: number) {
+    const user = await this.userService.findById(userId);
     if (!user) throw new NotFoundException();
-    await this.tokenService.deleteAllTokens(user);
+    const result = await this.tokenService.deleteAllTokens(user);
+    this.eventEmitter.emit(AuthEventType.USER_SESSIONS_CLEARED, { userId });
+    return result;
   }
 }

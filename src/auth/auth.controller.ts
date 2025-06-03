@@ -62,7 +62,8 @@ export class AuthController {
     description:
       'Unauthorized in case a user is not authenticated (missing token)',
   })
-  @UseGuards(OpaqueAuthGuard)
+  @UseGuards(OpaqueAuthGuard, RolesGuard)
+  @Roles(Role.ADMIN, Role.TEACHER)
   @HttpCode(HttpStatus.OK)
   @Post('/logout')
   async logout(@GetUser() user: User) {
