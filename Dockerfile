@@ -6,12 +6,12 @@ WORKDIR /app
 FROM base as deps
 COPY package*.json ./
 RUN npm install
-RUN npm run migration:run
 
 # ---- Build the app ----
 FROM base as build
 COPY . .
 COPY --from=deps /app/node_modules ./node_modules
+RUN npm run migration:run
 RUN NODE_OPTIONS="--max-old-space-size=2048" npm run build
 
 # ---- Prune dev dependencies ----
